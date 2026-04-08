@@ -1,0 +1,2271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>MERIA</title>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#060810;--surface:#0c0e18;--card:#111422;--card2:#161928;--card3:#1c2035;
+  --border:rgba(255,255,255,0.06);--border2:rgba(255,255,255,0.11);
+  --primary:#5b8fff;--primary2:#3d6ee8;--glow:rgba(91,143,255,0.22);
+  --gold:#f5c842;--gold2:#e0b020;--gold-glow:rgba(245,200,66,0.16);
+  --green:#1de98b;--green-glow:rgba(29,233,139,0.15);
+  --purple:#9b6dff;--red:#ff4f6a;--text:#dde0ec;--muted:#6b7092;--muted2:#8a8faa;--white:#ffffff;
+  --nav-h:66px;--subnav-h:46px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden;}
+.ambient{position:fixed;inset:0;z-index:0;pointer-events:none;background:
+  radial-gradient(ellipse 70% 55% at 15% -5%,rgba(91,143,255,0.11) 0%,transparent 65%),
+  radial-gradient(ellipse 50% 40% at 85% 95%,rgba(29,233,139,0.08) 0%,transparent 60%),
+  radial-gradient(ellipse 35% 30% at 60% 45%,rgba(155,109,255,0.05) 0%,transparent 55%);}
+.topbar{height:32px;background:rgba(10,11,22,0.95);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 60px;font-size:11.5px;color:var(--muted);position:relative;z-index:200;}
+.topbar-left{display:flex;gap:20px;align-items:center;}
+.topbar-right{display:flex;gap:18px;align-items:center;}
+.topbar a{color:var(--muted);text-decoration:none;transition:color .2s;}
+.topbar a:hover{color:var(--white);}
+.topbar-status{display:flex;align-items:center;gap:6px;color:var(--green);font-weight:600;}
+.topbar-status::before{content:'';width:6px;height:6px;background:var(--green);border-radius:50%;animation:pulse-g 2s infinite;}
+@keyframes pulse-g{0%,100%{opacity:1}50%{opacity:.4}}
+nav{position:sticky;top:0;z-index:150;height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;padding:0 60px;background:rgba(6,8,16,0.88);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:22px;color:var(--white);text-decoration:none;display:flex;align-items:center;gap:10px;letter-spacing:-.5px;}
+.logo-badge{width:36px;height:36px;background:linear-gradient(135deg,var(--primary),var(--purple));border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:17px;box-shadow:0 0 20px var(--glow);}
+.nav-menu{display:flex;gap:2px;list-style:none;align-items:center;}
+.nav-item{position:relative;}
+.nav-link{display:flex;align-items:center;gap:5px;padding:8px 14px;border-radius:10px;color:var(--muted2);text-decoration:none;font-size:13.5px;font-weight:500;transition:all .2s;cursor:pointer;border:none;background:transparent;font-family:'DM Sans',sans-serif;white-space:nowrap;}
+.nav-link:hover,.nav-item:hover>.nav-link{color:var(--white);background:rgba(255,255,255,0.05);}
+.nav-link .arrow{font-size:10px;transition:transform .2s;opacity:.5;}
+.nav-item:hover .arrow{transform:rotate(180deg);opacity:1;}
+.dropdown{position:absolute;top:calc(100% + 10px);left:0;background:var(--card2);border:1px solid var(--border2);border-radius:18px;padding:10px;min-width:240px;opacity:0;pointer-events:none;transform:translateY(-8px);transition:all .22s cubic-bezier(.34,1.56,.64,1);box-shadow:0 24px 60px rgba(0,0,0,0.5);z-index:300;}
+.nav-item:hover .dropdown{opacity:1;pointer-events:all;transform:translateY(0);}
+.dd-item{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;cursor:pointer;transition:background .18s;text-decoration:none;}
+.dd-item:hover{background:rgba(255,255,255,0.06);}
+.dd-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.dd-text-title{font-size:13.5px;font-weight:600;color:var(--white);}
+.dd-text-sub{font-size:11.5px;color:var(--muted);margin-top:1px;}
+.nav-right{display:flex;align-items:center;gap:10px;}
+.btn-lang{background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:9px;padding:6px 12px;color:var(--muted2);font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;}
+.btn-lang:hover{border-color:var(--border2);color:var(--white);}
+.btn-wallet{display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--primary),var(--purple));border:none;color:#fff;padding:9px 20px;border-radius:11px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;box-shadow:0 0 20px var(--glow);}
+.btn-wallet:hover{opacity:.88;transform:translateY(-1px);}
+.btn-wallet.connected{background:rgba(29,233,139,0.1);border:1px solid rgba(29,233,139,0.3);color:var(--green);box-shadow:0 0 18px var(--green-glow);}
+.wallet-pulse{width:8px;height:8px;background:var(--green);border-radius:50%;animation:pulse-w 1.8s infinite;}
+@keyframes pulse-w{0%,100%{box-shadow:0 0 0 0 rgba(29,233,139,.5)}60%{box-shadow:0 0 0 7px transparent}}
+.subnav{position:sticky;top:var(--nav-h);z-index:140;height:var(--subnav-h);background:rgba(8,10,18,0.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 60px;gap:4px;overflow-x:auto;}
+.subnav::-webkit-scrollbar{display:none;}
+.stab{display:flex;align-items:center;gap:6px;padding:6px 16px;border-radius:9px;font-size:13px;font-weight:500;color:var(--muted);cursor:pointer;white-space:nowrap;transition:all .2s;border:none;background:transparent;font-family:'DM Sans',sans-serif;}
+.stab:hover{color:var(--white);background:rgba(255,255,255,0.05);}
+.stab.active{color:var(--primary);background:rgba(91,143,255,0.1);border:1px solid rgba(91,143,255,0.2);}
+.stab-dot{width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block;}
+.section{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:0 48px 100px;}
+.s-head{margin-bottom:52px;}
+.s-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:14px;}
+.s-eyebrow::before{content:'';width:18px;height:1px;background:var(--primary);}
+.s-title{font-family:'Syne',sans-serif;font-size:clamp(28px,3.5vw,44px);font-weight:800;color:var(--white);letter-spacing:-1.5px;line-height:1.05;margin-bottom:14px;}
+.s-sub{font-size:16px;color:var(--muted);line-height:1.7;max-width:520px;}
+.hero{position:relative;z-index:1;min-height:calc(100vh - var(--nav-h) - var(--subnav-h) - 32px);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:60px;padding:80px 60px 80px;max-width:1280px;margin:0 auto;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(91,143,255,0.09);border:1px solid rgba(91,143,255,0.22);border-radius:100px;padding:6px 16px;font-size:12px;color:var(--primary);font-weight:700;letter-spacing:.6px;text-transform:uppercase;margin-bottom:28px;}
+.hero-badge span{width:16px;height:16px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;color:#000;font-weight:900;}
+h1{font-family:'Syne',sans-serif;font-size:clamp(40px,5vw,68px);font-weight:800;line-height:1.04;letter-spacing:-2.5px;color:var(--white);margin-bottom:22px;}
+.grad{background:linear-gradient(90deg,var(--primary) 0%,var(--green) 60%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero-sub{font-size:17px;color:var(--muted);line-height:1.72;margin-bottom:38px;max-width:480px;}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;}
+.btn-primary{display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--primary),var(--purple));border:none;color:#fff;padding:14px 28px;border-radius:13px;font-size:14.5px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;box-shadow:0 8px 30px var(--glow);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 40px var(--glow);}
+.btn-outline{display:flex;align-items:center;gap:8px;background:transparent;border:1px solid var(--border2);color:var(--text);padding:14px 28px;border-radius:13px;font-size:14.5px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;}
+.btn-outline:hover{border-color:var(--primary);color:var(--primary);}
+.hero-trust{display:flex;align-items:center;gap:16px;margin-top:32px;padding-top:28px;border-top:1px solid var(--border);}
+.trust-avatars{display:flex;}
+.avatar{width:32px;height:32px;border-radius:50%;border:2px solid var(--card);background:linear-gradient(135deg,#3d5af1,#9b6dff);margin-left:-10px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;font-weight:700;}
+.avatar:first-child{margin-left:0;}
+.trust-text{font-size:13px;color:var(--muted);}
+.trust-text strong{color:var(--white);}
+.hero-right{display:flex;align-items:center;justify-content:center;position:relative;}
+.eth-scene{perspective:900px;width:340px;height:340px;display:flex;align-items:center;justify-content:center;position:relative;}
+.eth-3d{width:180px;height:280px;transform-style:preserve-3d;animation:ethSpin 6s linear infinite;position:relative;}
+@keyframes ethSpin{0%{transform:rotateY(0deg) rotateX(8deg);}100%{transform:rotateY(360deg) rotateX(8deg);}}
+.eth-face{position:absolute;width:100%;height:50%;transform-origin:bottom center;backface-visibility:hidden;}
+.f1{top:0;left:0;background:linear-gradient(180deg,#7baeff 0%,#4f8cff 100%);clip-path:polygon(50% 0%,100% 100%,0% 100%);transform:rotateY(0deg) translateZ(52px);opacity:.92;}
+.f2{top:0;left:0;background:linear-gradient(180deg,#5b8fff 0%,#2a5cd4 100%);clip-path:polygon(50% 0%,100% 100%,0% 100%);transform:rotateY(90deg) translateZ(52px);opacity:.85;}
+.f3{top:0;left:0;background:linear-gradient(180deg,#3a6eea 0%,#1a3fa0 100%);clip-path:polygon(50% 0%,100% 100%,0% 100%);transform:rotateY(180deg) translateZ(52px);opacity:.8;}
+.f4{top:0;left:0;background:linear-gradient(180deg,#4a7ef5 0%,#2852c8 100%);clip-path:polygon(50% 0%,100% 100%,0% 100%);transform:rotateY(270deg) translateZ(52px);opacity:.88;}
+.f5{bottom:0;left:0;background:linear-gradient(0deg,#9ab8ff 0%,#4f8cff 100%);clip-path:polygon(0% 0%,100% 0%,50% 100%);transform:rotateY(0deg) translateZ(52px);opacity:.7;}
+.f6{bottom:0;left:0;background:linear-gradient(0deg,#7aa0ff 0%,#3060d0 100%);clip-path:polygon(0% 0%,100% 0%,50% 100%);transform:rotateY(90deg) translateZ(52px);opacity:.65;}
+.f7{bottom:0;left:0;background:linear-gradient(0deg,#5580e8 0%,#1e40a0 100%);clip-path:polygon(0% 0%,100% 0%,50% 100%);transform:rotateY(180deg) translateZ(52px);opacity:.6;}
+.f8{bottom:0;left:0;background:linear-gradient(0deg,#668cff 0%,#2248b8 100%);clip-path:polygon(0% 0%,100% 0%,50% 100%);transform:rotateY(270deg) translateZ(52px);opacity:.68;}
+.eth-glow-ring{position:absolute;border-radius:50%;animation:ringPulse 3s ease-in-out infinite;}
+.ring1{width:280px;height:280px;border:1px solid rgba(91,143,255,0.18);}
+.ring2{width:230px;height:230px;border:1px solid rgba(91,143,255,0.12);animation-delay:1s;}
+.ring3{width:380px;height:380px;border:1px solid rgba(91,143,255,0.06);animation-delay:2s;}
+@keyframes ringPulse{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.04);opacity:.5;}}
+.eth-particle{position:absolute;border-radius:50%;background:var(--primary);animation:floatPart linear infinite;opacity:0;}
+@keyframes floatPart{0%{opacity:0;transform:translateY(0) scale(0);}20%{opacity:.8;}80%{opacity:.4;}100%{opacity:0;transform:translateY(-120px) scale(1.5);}}
+.eth-price-badge{position:absolute;top:20px;right:0;background:var(--card2);border:1px solid rgba(29,233,139,0.25);border-radius:14px;padding:12px 18px;box-shadow:0 8px 32px rgba(0,0,0,0.4);min-width:140px;animation:badgeFloat 4s ease-in-out infinite;}
+@keyframes badgeFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+.epb-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px;}
+.epb-price{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--white);}
+.epb-change{font-size:12px;font-weight:600;color:var(--green);}
+.eth-apr-badge{position:absolute;bottom:30px;left:-10px;background:var(--card2);border:1px solid rgba(245,200,66,0.25);border-radius:14px;padding:12px 18px;box-shadow:0 8px 32px rgba(0,0,0,0.4);animation:badgeFloat2 3.5s ease-in-out infinite;}
+@keyframes badgeFloat2{0%,100%{transform:translateY(0);}50%{transform:translateY(8px);}}
+.eab-label{font-size:11px;color:var(--muted);margin-bottom:4px;}
+.eab-val{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--gold);}
+.eab-sub{font-size:11.5px;color:var(--muted);}
+.ticker-wrap{position:relative;z-index:1;overflow:hidden;background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:13px 0;margin-bottom:0;}
+.ticker-track{display:flex;gap:64px;animation:scroll 28s linear infinite;white-space:nowrap;width:max-content;}
+.ticker-item{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:500;color:var(--text);flex-shrink:0;}
+.t-sym{font-family:'Syne',sans-serif;font-weight:700;color:var(--white);}
+.t-up{color:var(--green);}
+.t-dn{color:var(--red);}
+.t-sep{color:rgba(255,255,255,0.08);font-size:20px;}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.stats-row{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);max-width:1100px;margin:0 auto;padding:0 48px 80px;gap:16px;}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:28px 24px;text-align:center;transition:border-color .25s;}
+.stat-card:hover{border-color:rgba(91,143,255,.3);}
+.stat-num{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:var(--white);margin-bottom:5px;}
+.stat-acc{color:var(--primary);}
+.stat-lbl{font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;font-weight:600;}
+.stat-trend{font-size:11.5px;color:var(--green);margin-top:4px;}
+.products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.pcard{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:30px;cursor:pointer;position:relative;overflow:hidden;transition:all .25s;}
+.pcard::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% -10%,rgba(91,143,255,0.07),transparent);opacity:0;transition:opacity .3s;}
+.pcard:hover{border-color:rgba(91,143,255,.28);transform:translateY(-5px);}
+.pcard:hover::after{opacity:1;}
+.pcard.gold{border-color:rgba(245,200,66,.2);background:linear-gradient(140deg,rgba(245,200,66,.04),var(--card));}
+.pcard.gold::after{background:radial-gradient(ellipse 70% 50% at 50% -10%,rgba(245,200,66,.07),transparent);}
+.pcard.gold:hover{border-color:rgba(245,200,66,.4);}
+.pcard.new-badge::before{content:'NEW';position:absolute;top:16px;right:16px;background:linear-gradient(135deg,var(--green),#00c97a);color:#000;font-size:9.5px;font-weight:800;padding:3px 9px;border-radius:100px;letter-spacing:.8px;}
+.p-icon{width:50px;height:50px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:20px;}
+.p-name{font-family:'Syne',sans-serif;font-size:17.5px;font-weight:700;color:var(--white);margin-bottom:7px;}
+.p-desc{font-size:13.5px;color:var(--muted);line-height:1.6;margin-bottom:20px;}
+.p-meta{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:18px;padding-top:16px;border-top:1px solid var(--border);}
+.p-apr-lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px;}
+.p-apr{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--green);}
+.p-min{font-size:11.5px;color:var(--muted);text-align:right;}
+.p-min strong{color:var(--text);}
+.p-btn{width:100%;border:none;padding:12px;border-radius:12px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;}
+.p-btn-blue{background:linear-gradient(135deg,var(--primary),var(--purple));color:#fff;}
+.p-btn-gold{background:linear-gradient(135deg,#d4a820,var(--gold));color:#1a1000;}
+.p-btn-blue:hover,.p-btn-gold:hover{opacity:.88;transform:translateY(-1px);}
+.calc-wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;}
+.calc-card,.results-card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:36px;}
+.calc-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:var(--white);margin-bottom:24px;}
+.calc-row{margin-bottom:20px;}
+.calc-label{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px;}
+.calc-input{width:100%;background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:12px;color:var(--white);font-size:18px;font-weight:700;font-family:'Syne',sans-serif;padding:14px 16px;outline:none;transition:border-color .2s;}
+.calc-input:focus{border-color:rgba(91,143,255,.45);}
+.calc-range{width:100%;margin-top:8px;accent-color:var(--primary);}
+.calc-select{width:100%;background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:12px;color:var(--white);font-size:14px;padding:12px 16px;outline:none;transition:border-color .2s;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.calc-select:focus{border-color:rgba(91,143,255,.45);}
+.result-row{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid var(--border);}
+.result-row:last-child{border-bottom:none;}
+.result-label{font-size:13.5px;color:var(--muted);}
+.result-val{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--white);}
+.result-val.big{font-size:28px;color:var(--green);}
+.staking-table{background:var(--card);border:1px solid var(--border);border-radius:22px;overflow:hidden;}
+.st-header{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;padding:16px 28px;background:rgba(255,255,255,0.03);border-bottom:1px solid var(--border);font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;font-weight:600;}
+.st-row{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;padding:18px 28px;align-items:center;border-bottom:1px solid var(--border);transition:background .2s;cursor:pointer;}
+.st-row:last-child{border-bottom:none;}
+.st-row:hover{background:rgba(255,255,255,0.025);}
+.st-asset{display:flex;align-items:center;gap:12px;}
+.st-logo{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;}
+.st-name{font-weight:600;color:var(--white);font-size:14px;}
+.st-ticker{font-size:11.5px;color:var(--muted);}
+.st-apr{color:var(--green);font-weight:700;font-size:14px;}
+.st-tvl{color:var(--text);font-size:13.5px;}
+.st-risk{font-size:12px;padding:3px 10px;border-radius:100px;font-weight:600;}
+.risk-low{background:rgba(29,233,139,.12);color:var(--green);}
+.risk-med{background:rgba(245,200,66,.12);color:var(--gold);}
+.risk-high{background:rgba(255,79,106,.12);color:var(--red);}
+.st-btn{background:rgba(91,143,255,.12);border:1px solid rgba(91,143,255,.2);border-radius:9px;padding:7px 16px;color:var(--primary);font-size:12.5px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;}
+.st-btn:hover{background:rgba(91,143,255,.22);border-color:var(--primary);}
+.referral-wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.ref-card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:36px;}
+.ref-title{font-family:'Syne',sans-serif;font-size:22px;font-weight:700;color:var(--white);margin-bottom:8px;}
+.ref-sub{font-size:14px;color:var(--muted);line-height:1.6;margin-bottom:28px;}
+.ref-tiers{display:flex;flex-direction:column;gap:12px;margin-bottom:28px;}
+.ref-tier{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.04);border-radius:14px;padding:14px 18px;border:1px solid var(--border);}
+.ref-tier-badge{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.ref-tier-name{font-weight:600;color:var(--white);font-size:14px;}
+.ref-tier-val{font-size:12.5px;color:var(--muted);}
+.ref-tier-pct{margin-left:auto;font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--gold);}
+.ref-link-wrap{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:12px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.ref-link{font-size:12.5px;color:var(--muted);word-break:break-all;}
+.ref-copy{background:var(--primary);border:none;color:#fff;padding:8px 16px;border-radius:9px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap;transition:opacity .2s;}
+.ref-copy:hover{opacity:.85;}
+.ref-stats{display:flex;gap:16px;margin-top:28px;}
+.ref-stat{flex:1;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:14px;padding:16px;text-align:center;}
+.ref-stat-num{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--white);margin-bottom:4px;}
+.ref-stat-lbl{font-size:11.5px;color:var(--muted);}
+.ref-how{display:flex;flex-direction:column;gap:16px;}
+.ref-step{display:flex;gap:16px;align-items:flex-start;}
+.ref-step-num{width:32px;height:32px;min-width:32px;background:rgba(91,143,255,.12);border:1px solid rgba(91,143,255,.25);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:14px;font-weight:800;color:var(--primary);}
+.ref-step-title{font-weight:600;color:var(--white);font-size:14px;margin-bottom:4px;}
+.ref-step-text{font-size:13px;color:var(--muted);line-height:1.6;}
+.academy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.ac-card{background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden;cursor:pointer;transition:all .25s;}
+.ac-card:hover{border-color:rgba(91,143,255,.3);transform:translateY(-4px);}
+.ac-img{height:140px;display:flex;align-items:center;justify-content:center;font-size:52px;position:relative;overflow:hidden;}
+.ac-body{padding:22px;}
+.ac-tag{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px;}
+.ac-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--white);line-height:1.3;margin-bottom:8px;}
+.ac-desc{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:14px;}
+.ac-meta{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:var(--muted);}
+.ac-read{color:var(--primary);font-weight:600;font-size:12px;display:flex;align-items:center;gap:4px;}
+.partners-row{display:flex;justify-content:center;align-items:center;gap:32px;flex-wrap:wrap;}
+.partner-logo{background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:14px;padding:16px 28px;font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--muted);transition:all .2s;}
+.partner-logo:hover{color:var(--white);border-color:var(--border2);}
+.testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.testi-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:28px;}
+.testi-stars{color:var(--gold);font-size:14px;margin-bottom:14px;}
+.testi-text{font-size:14px;color:var(--text);line-height:1.7;margin-bottom:18px;}
+.testi-author{display:flex;align-items:center;gap:12px;}
+.testi-avatar{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;}
+.testi-name{font-weight:600;color:var(--white);font-size:14px;}
+.testi-role{font-size:12px;color:var(--muted);}
+.faq-list{max-width:780px;margin:0 auto;}
+.faq-item{border-bottom:1px solid var(--border);overflow:hidden;}
+.faq-q{display:flex;justify-content:space-between;align-items:center;padding:22px 0;cursor:pointer;font-size:15.5px;font-weight:600;color:var(--white);transition:color .2s;gap:16px;}
+.faq-q:hover{color:var(--primary);}
+.faq-icon{width:28px;height:28px;min-width:28px;background:rgba(91,143,255,.1);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--primary);font-size:16px;font-weight:400;transition:all .25s;}
+.faq-item.open .faq-icon{transform:rotate(45deg);background:rgba(91,143,255,.2);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .3s ease;font-size:14.5px;color:var(--muted);line-height:1.75;}
+.faq-item.open .faq-a{max-height:300px;padding-bottom:22px;}
+footer{position:relative;z-index:1;background:var(--card);border-top:1px solid var(--border);padding:60px;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;max-width:1100px;margin:0 auto 48px;}
+.f-brand{max-width:280px;}
+.f-tagline{font-size:14px;color:var(--muted);line-height:1.7;margin-top:14px;}
+.f-col-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--white);text-transform:uppercase;letter-spacing:.6px;margin-bottom:18px;}
+.f-links{display:flex;flex-direction:column;gap:11px;}
+.f-link{font-size:13.5px;color:var(--muted);text-decoration:none;transition:color .2s;}
+.f-link:hover{color:var(--white);}
+.footer-bottom{border-top:1px solid var(--border);padding-top:28px;max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;}
+.footer-copy{font-size:12.5px;color:var(--muted);}
+.footer-badges{display:flex;gap:10px;}
+.f-badge{background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:8px;padding:5px 12px;font-size:11.5px;color:var(--muted);font-weight:600;}
+.footer-disc{font-size:11px;color:rgba(107,112,146,.5);line-height:1.65;max-width:1100px;margin:20px auto 0;}
+.backdrop{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.78);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .25s;}
+.backdrop.open{opacity:1;pointer-events:all;}
+.modal{background:var(--card2);border:1px solid var(--border2);border-radius:26px;width:100%;max-width:490px;padding:40px;transform:translateY(24px) scale(.98);transition:transform .3s cubic-bezier(.34,1.56,.64,1);position:relative;box-shadow:0 40px 100px rgba(0,0,0,.7);max-height:90vh;overflow-y:auto;}
+.backdrop.open .modal{transform:none;}
+.modal::-webkit-scrollbar{width:4px;}
+.modal::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px;}
+.modal-x{position:absolute;top:16px;right:16px;width:34px;height:34px;background:rgba(255,255,255,.07);border:none;border-radius:50%;color:var(--muted);font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.modal-x:hover{background:rgba(255,255,255,.13);color:var(--white);}
+.modal-title{font-family:'Syne',sans-serif;font-size:23px;font-weight:800;color:var(--white);margin-bottom:5px;}
+.modal-sub{font-size:14px;color:var(--muted);margin-bottom:28px;}
+.wallet-opts{display:flex;flex-direction:column;gap:10px;}
+.w-opt{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:15px;padding:15px 18px;cursor:pointer;transition:all .2s;}
+.w-opt:hover{border-color:rgba(91,143,255,.35);background:rgba(91,143,255,.07);}
+.w-logo-wrap{width:46px;height:46px;min-width:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,0.08);padding:6px;}
+.w-logo-wrap .wallet-logo-img{width:28px;height:28px;max-height:32px;object-fit:contain;display:block;}
+.w-opt-name{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--white);}
+.w-opt-desc{font-size:12px;color:var(--muted);}
+.w-opt-arrow{margin-left:auto;color:var(--muted);font-size:18px;}
+.net-tab{flex:1;display:flex;align-items:center;justify-content:center;padding:9px 14px;border-radius:11px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;}
+.net-tab.active{background:rgba(91,143,255,.12);border-color:rgba(91,143,255,.35);color:var(--primary);}
+.net-tab:hover:not(.active){border-color:var(--border2);color:var(--text);}
+.w-detected{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding:2px 8px;border-radius:6px;margin-left:8px;background:rgba(29,233,139,.12);color:var(--green);vertical-align:middle;}
+.tok-tabs{display:flex;gap:8px;margin-bottom:22px;}
+.tok-tab{flex:1;padding:11px;background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:12px;color:var(--muted);font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif;display:flex;align-items:center;justify-content:center;gap:7px;}
+.tok-tab.active{background:rgba(91,143,255,.12);border-color:rgba(91,143,255,.4);color:var(--primary);}
+.tok-tab:hover:not(.active){border-color:var(--border2);color:var(--text);}
+.inp-label{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;font-weight:600;margin-bottom:8px;}
+.inp-wrap{display:flex;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:13px;overflow:hidden;transition:border-color .2s;margin-bottom:14px;}
+.inp-wrap:focus-within{border-color:rgba(91,143,255,.45);}
+.inp-num{flex:1;background:transparent;border:none;outline:none;color:var(--white);font-size:22px;font-weight:700;font-family:'Syne',sans-serif;padding:15px 16px;}
+.inp-cur{display:flex;align-items:center;padding:15px 16px;font-size:13.5px;font-weight:600;color:var(--muted);border-left:1px solid var(--border);min-width:76px;justify-content:center;}
+.quick-row{display:flex;gap:7px;margin-bottom:20px;flex-wrap:wrap;}
+.q-btn{background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:9px;color:var(--muted);font-size:12.5px;font-weight:600;padding:6px 13px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;}
+.q-btn:hover{border-color:var(--primary);color:var(--primary);background:rgba(91,143,255,.08);}
+.invest-summary{background:rgba(91,143,255,.07);border:1px solid rgba(91,143,255,.15);border-radius:14px;padding:18px;margin-bottom:22px;}
+.sum-row{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;color:var(--muted);margin-bottom:9px;}
+.sum-row:last-child{margin-bottom:0;}
+.sum-row span:last-child{color:var(--white);font-weight:600;}
+.sum-row.hl span:last-child{color:var(--green);font-family:'Syne',sans-serif;font-size:17px;font-weight:800;}
+.btn-confirm{width:100%;border:none;color:#fff;padding:15px;border-radius:13px;font-size:15px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;background:linear-gradient(135deg,var(--primary),var(--purple));box-shadow:0 8px 28px var(--glow);}
+.btn-confirm:hover{transform:translateY(-2px);box-shadow:0 14px 40px var(--glow);}
+.btn-confirm:disabled{opacity:.38;cursor:not-allowed;transform:none;}
+.modal-warn{font-size:11.5px;color:rgba(107,112,146,.7);text-align:center;margin-top:14px;line-height:1.55;}
+.success-wrap{text-align:center;padding:10px 0;}
+.suc-icon{width:80px;height:80px;background:rgba(29,233,139,.1);border:2px solid rgba(29,233,139,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;margin:0 auto 22px;animation:popIn .4s cubic-bezier(.34,1.56,.64,1);}
+@keyframes popIn{from{transform:scale(0)}to{transform:scale(1)}}
+.suc-title{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--white);margin-bottom:10px;}
+.suc-text{font-size:14px;color:var(--muted);line-height:1.7;}
+.tx-chip{font-size:11px;color:var(--muted);background:rgba(255,255,255,.04);border-radius:8px;padding:9px 13px;margin:16px 0;word-break:break-all;text-align:left;border:1px solid var(--border);}
+.suc-apr{color:var(--green);font-weight:700;}
+.toast{position:fixed;bottom:28px;right:28px;z-index:2000;background:var(--card2);border:1px solid var(--border2);border-radius:16px;padding:15px 20px;box-shadow:0 20px 60px rgba(0,0,0,.55);transform:translateY(120px);opacity:0;transition:all .35s cubic-bezier(.34,1.56,.64,1);max-width:320px;display:flex;gap:12px;align-items:flex-start;}
+.toast.show{transform:translateY(0);opacity:1;}
+.toast-ico{font-size:18px;margin-top:1px;}
+.toast-title{font-weight:700;color:var(--white);margin-bottom:3px;font-size:14px;}
+.toast-txt{font-size:12px;color:var(--muted);}
+.spin{display:inline-block;vertical-align:middle;width:18px;height:18px;border:2px solid rgba(255,255,255,.25);border-top-color:#fff;border-radius:50%;animation:rot .65s linear infinite;margin-right:8px;}
+@keyframes rot{to{transform:rotate(360deg)}}
+.memo-panel{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:16px;padding:16px;margin-top:14px;}
+.memo-head{font-size:12px;color:var(--muted);line-height:1.55;margin-bottom:10px;}
+.memo-line{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border);}
+.memo-line:last-child{border-bottom:none;}
+.memo-k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.55px;font-weight:700;}
+.memo-v{font-family:'Syne',sans-serif;font-weight:700;color:var(--white);font-size:14px;word-break:break-all;text-align:right;max-width:68%;}
+.memo-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+.memo-btn{flex:1;min-width:130px;border:none;color:#fff;padding:11px 14px;border-radius:11px;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;background:linear-gradient(135deg,var(--primary),var(--purple));transition:opacity .2s;}
+.memo-btn.secondary{background:rgba(255,255,255,.06);border:1px solid var(--border);color:var(--text);}
+.memo-btn:hover{opacity:.9;}
+.memo-warn{font-size:11px;color:rgba(245,200,66,.85);margin-top:12px;line-height:1.55;}
+@media(max-width:1024px){
+  .hero{grid-template-columns:1fr;text-align:center;padding:60px 40px;}
+  .hero-right{display:none;}
+  .hero-btns{justify-content:center;}
+  .hero-trust{justify-content:center;}
+  .products-grid,.academy-grid,.testimonials-grid{grid-template-columns:1fr 1fr;}
+  .calc-wrap,.referral-wrap{grid-template-columns:1fr;}
+  .st-header,.st-row{grid-template-columns:2fr 1fr 1fr 1fr;}
+  .st-header>:last-child,.st-row>:last-child{display:none;}
+  nav{padding:0 24px;}
+  .topbar{padding:0 24px;}
+  .subnav{padding:0 24px;}
+  .section{padding:0 24px 80px;}
+  .stats-row{grid-template-columns:1fr 1fr;padding:0 24px 60px;}
+  .hero{padding:60px 24px 60px;}
+  footer{padding:40px 24px;}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:32px;}
+}
+@media(max-width:680px){
+  .products-grid,.academy-grid,.testimonials-grid{grid-template-columns:1fr;}
+  .topbar{display:none;}
+  .stats-row{grid-template-columns:1fr 1fr;}
+}
+
+.meria-modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.62);backdrop-filter:blur(8px);z-index:2400;align-items:flex-end;justify-content:center;}
+.meria-modal-overlay.active{display:flex;}
+.meria-modal-sheet{background:linear-gradient(180deg,#141622 0%,#0c0e16 100%);border-radius:22px 22px 0 0;width:100%;max-width:480px;max-height:92vh;overflow-y:auto;padding-bottom:28px;border:1px solid var(--border2);border-bottom:none;box-shadow:0 -12px 48px rgba(0,0,0,.55);animation:meriaSheetUp .34s cubic-bezier(.34,1.3,.64,1);}
+@keyframes meriaSheetUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.meria-modal-handle{width:40px;height:4px;background:rgba(255,255,255,.12);border-radius:2px;margin:12px auto 0;}
+.meria-pay-header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px 8px;}
+.meria-pay-title{color:var(--white);font-weight:800;font-size:17px;font-family:'Syne',sans-serif;}
+.meria-pay-close{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid var(--border);color:var(--muted2);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:'DM Sans',sans-serif;transition:background .15s,color .15s;}
+.meria-pay-close:hover{background:rgba(255,255,255,.1);color:var(--white);}
+#meria-pay-sheet .pay-step{display:none;padding:12px 0 20px;}
+#meria-pay-sheet .pay-step.active{display:block;}
+.meria-wallet-item{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;cursor:pointer;transition:background .12s;border-radius:12px;margin:0 10px;}
+.meria-wallet-item:hover{background:rgba(91,143,255,.08);}
+.meria-wallet-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:rgba(255,255,255,.04);border:1px solid var(--border);overflow:hidden;}
+.meria-wallet-icon img,.meria-wallet-icon svg{width:30px;height:30px;object-fit:contain;display:block;pointer-events:none;}
+.meria-wallet-name{color:var(--white);font-weight:700;font-size:15px;}
+.meria-wallet-sub{font-size:11px;color:var(--muted);margin-top:2px;}
+.wallet-badge{border-radius:6px;padding:2px 8px;font-size:9px;font-weight:800;letter-spacing:.4px;}
+.badge-popular{background:rgba(91,143,255,.15);color:var(--primary);}
+.badge-ready{background:rgba(29,233,139,.12);color:var(--green);border:1px solid rgba(29,233,139,.25);}
+.meria-ready-dot{color:var(--green);font-weight:700;}
+.meria-wallet-search{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin:12px 16px 0;}
+.meria-wallet-search input{background:transparent;border:none;color:var(--white);font-size:14px;outline:none;flex:1;font-family:'DM Sans',sans-serif;}
+.meria-wallet-search input::placeholder{color:var(--muted);}
+.meria-pay-foot{text-align:center;padding:14px 16px 6px;font-size:11px;color:var(--muted);line-height:1.5;}
+.pay-emoji{font-size:52px;margin:28px auto 14px;text-align:center;}
+.pay-emoji-wallet{display:flex;align-items:center;justify-content:center;min-height:64px;font-size:0;}
+.pay-title{color:var(--white);font-weight:800;font-size:19px;font-family:'Syne',sans-serif;text-align:center;margin-bottom:8px;}
+.pay-sub{color:var(--muted);font-size:14px;line-height:1.65;text-align:center;padding:0 28px;}
+.meria-pay-sign-info{background:rgba(29,233,139,.08);border:1px solid rgba(29,233,139,.22);border-radius:12px;padding:12px 14px;margin:18px 24px 0;text-align:left;font-size:12px;color:var(--green);line-height:1.75;}
+.meria-pay-details{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:14px;padding:16px;margin:16px 16px 0;}
+.meria-pay-row{display:flex;justify-content:space-between;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;gap:12px;}
+.meria-pay-row:last-child{border-bottom:none;}
+.meria-pay-row-label{color:var(--muted);flex-shrink:0;}
+.meria-pay-row-val{color:var(--white);font-weight:600;text-align:right;word-break:break-all;}
+.meria-pay-row-val.highlight{color:var(--primary);}
+.meria-pay-row-val.green{color:var(--green);}
+.meria-dest-box{background:rgba(0,0,0,.25);border-radius:10px;padding:10px 12px;margin-top:12px;}
+.meria-dest-label{font-size:9px;color:var(--muted);letter-spacing:1px;margin-bottom:4px;}
+.meria-dest-addr{font-size:10px;font-family:'DM Mono',monospace;color:var(--muted2);word-break:break-all;line-height:1.55;}
+.meria-dest-link{font-size:11px;color:var(--primary);display:inline-block;margin-top:6px;}
+.meria-btn-pay{width:calc(100% - 32px);margin:14px 16px 6px;padding:15px;border-radius:14px;background:linear-gradient(135deg,var(--primary2),var(--primary));border:none;color:#fff;font-size:15px;font-weight:800;cursor:pointer;font-family:'DM Sans',sans-serif;box-shadow:0 6px 24px var(--glow);}
+.meria-btn-pay:hover{opacity:.92;transform:translateY(-1px);}
+.meria-btn-back{display:block;margin:6px auto 0;background:transparent;border:none;color:var(--muted);font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.meria-btn-share{width:calc(100% - 32px);margin:8px 16px 0;padding:15px;border-radius:14px;background:linear-gradient(135deg,var(--primary2),var(--primary));border:none;color:#fff;font-size:15px;font-weight:800;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.meria-progress-bar{height:6px;background:rgba(255,255,255,.06);border-radius:6px;overflow:hidden;margin:12px 0;}
+.meria-progress-fill{height:100%;background:linear-gradient(90deg,var(--primary),var(--green));border-radius:6px;transition:width .12s;}
+#meria-pay-scan-steps .scan-step-item{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:12px;color:var(--muted);transition:color .25s;}
+#meria-pay-scan-steps .scan-step-item.done{color:var(--text);}
+.meria-tx-badge{background:rgba(29,233,139,.1);border:1px solid rgba(29,233,139,.28);border-radius:10px;padding:8px 14px;margin:0 16px 12px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--green);}
+.meria-result-card{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:16px;padding:20px;margin:0 16px 12px;}
+.result-verdict{text-align:center;margin-bottom:16px;}
+.verdict-circle{width:64px;height:64px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;}
+.verdict-score{font-size:34px;font-weight:900;color:var(--white);font-family:'Syne',sans-serif;}
+.verdict-badge{display:inline-block;border-radius:20px;padding:5px 14px;font-size:11px;font-weight:800;margin-top:8px;letter-spacing:.6px;}
+#meria-pay-result-metrics .r-metric{margin-bottom:10px;}
+#meria-pay-result-metrics .r-metric-row{display:flex;justify-content:space-between;font-size:12px;font-weight:600;margin-bottom:4px;}
+#meria-pay-result-metrics .r-bar{height:5px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden;}
+#meria-pay-result-metrics .r-fill{height:100%;border-radius:3px;}
+.result-info{display:flex;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--border);}
+.r-info-box{flex:1;background:rgba(0,0,0,.2);border-radius:10px;padding:10px 6px;text-align:center;}
+.r-info-label{font-size:9px;color:var(--muted);letter-spacing:1px;margin-bottom:3px;}
+.r-info-val{font-size:10px;font-weight:700;color:var(--text);word-break:break-all;}
+.meria-verdict-msg{border-radius:12px;padding:12px 14px;margin:0 16px 12px;font-size:13px;line-height:1.65;border:1px solid var(--border);}
+
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.7.1/ethers.umd.min.js"></script>
+</head>
+<body>
+<div class="ambient"></div>
+<div class="topbar">
+  <div class="topbar-left">
+    <span class="topbar-status">All systems operational</span>
+    <span>·</span>
+    <a href="#">Press</a>
+    <a href="#">Careers</a>
+    <a href="#">Contact</a>
+  </div>
+  <div class="topbar-right">
+    <a href="#">🇫🇷 French regulated VASP · AMF registered</a>
+    <a href="#">📞 Support</a>
+  </div>
+</div>
+<nav>
+  <a href="#" class="logo">
+    <span class="logo-badge">◆</span>
+    MERIA
+  </a>
+  <ul class="nav-menu">
+    <li class="nav-item">
+      <span class="nav-link">Products <span class="arrow">▾</span></span>
+      <div class="dropdown">
+        <a class="dd-item" href="#staking" onclick="closeAllDropdowns()">
+          <div class="dd-icon" style="background:rgba(91,143,255,.12)">⚡</div>
+          <div><div class="dd-text-title">Staking</div><div class="dd-text-sub">Earn up to 35% APR</div></div>
+        </a>
+        <a class="dd-item" href="#lending" onclick="closeAllDropdowns()">
+          <div class="dd-icon" style="background:rgba(245,200,66,.12)">💰</div>
+          <div><div class="dd-text-title">Lending</div><div class="dd-text-sub">DeFi & CeFi strategies</div></div>
+        </a>
+        <a class="dd-item" href="#products" onclick="closeAllDropdowns()">
+          <div class="dd-icon" style="background:rgba(29,233,139,.12)">📈</div>
+          <div><div class="dd-text-title">DCA Crypto</div><div class="dd-text-sub">Systematic accumulation</div></div>
+        </a>
+        <a class="dd-item" href="#products" onclick="closeAllDropdowns()">
+          <div class="dd-icon" style="background:rgba(155,109,255,.12)">🧠</div>
+          <div><div class="dd-text-title">Managed Portfolio</div><div class="dd-text-sub">Expert-managed strategies</div></div>
+        </a>
+      </div>
+    </li>
+    <li class="nav-item">
+      <span class="nav-link">Solutions <span class="arrow">▾</span></span>
+      <div class="dropdown">
+        <a class="dd-item" href="#">
+          <div class="dd-icon" style="background:rgba(91,143,255,.12)">👤</div>
+          <div><div class="dd-text-title">For Individuals</div><div class="dd-text-sub">Invest from $100</div></div>
+        </a>
+        <a class="dd-item" href="#">
+          <div class="dd-icon" style="background:rgba(245,200,66,.12)">🏢</div>
+          <div><div class="dd-text-title">For Businesses</div><div class="dd-text-sub">Corporate treasury solutions</div></div>
+        </a>
+        <a class="dd-item" href="#">
+          <div class="dd-icon" style="background:rgba(155,109,255,.12)">💼</div>
+          <div><div class="dd-text-title">Wealth Managers</div><div class="dd-text-sub">API & white-label access</div></div>
+        </a>
+        <a class="dd-item" href="#">
+          <div class="dd-icon" style="background:rgba(29,233,139,.12)">⚙️</div>
+          <div><div class="dd-text-title">Fintech Partners</div><div class="dd-text-sub">Technical integrations</div></div>
+        </a>
+      </div>
+    </li>
+    <li class="nav-item"><a class="nav-link" href="#staking">Staking</a></li>
+    <li class="nav-item"><a class="nav-link" href="#lending">Lending</a></li>
+    <li class="nav-item"><a class="nav-link" href="#academy">Academy</a></li>
+    <li class="nav-item">
+      <span class="nav-link">Company <span class="arrow">▾</span></span>
+      <div class="dropdown">
+        <a class="dd-item" href="#">
+          <div class="dd-icon" style="background:rgba(91,143,255,.12)">📖</div>
+          <div><div class="dd-text-title">About Meria</div><div class="dd-text-sub">Our story since 2017</div></div>
+        </a>
+        <a class="dd-item" href="#">
+          <div class="dd-icon" style="background:rgba(245,200,66,.12)">📰</div>
+          <div><div class="dd-text-title">Press & Media</div><div class="dd-text-sub">Latest news & coverage</div></div>
+        </a>
+        <a class="dd-item" href="#">
+          <div class="dd-icon" style="background:rgba(29,233,139,.12)">⚖️</div>
+          <div><div class="dd-text-title">Regulation & Security</div><div class="dd-text-sub">AMF registered VASP</div></div>
+        </a>
+        <a class="dd-item" href="#faq">
+          <div class="dd-icon" style="background:rgba(155,109,255,.12)">❓</div>
+          <div><div class="dd-text-title">FAQ</div><div class="dd-text-sub">Common questions</div></div>
+        </a>
+      </div>
+    </li>
+  </ul>
+  <div class="nav-right">
+    <button class="btn-lang">🌐 EN</button>
+    <button class="btn-wallet" id="navWalletBtn" onclick="openWallet()">
+      🔗 Connect Wallet
+    </button>
+  </div>
+</nav>
+<div class="subnav">
+  <button class="stab active" onclick="setTab(this,'overview')">Overview</button>
+  <button class="stab" onclick="setTab(this,'staking')"><span class="stab-dot"></span> Staking Live</button>
+  <button class="stab" onclick="setTab(this,'lending')">Lending</button>
+  <button class="stab" onclick="setTab(this,'dca')">DCA</button>
+  <button class="stab" onclick="setTab(this,'calculator')">Calculator</button>
+  <button class="stab" onclick="setTab(this,'referral')">Referral 💎</button>
+  <button class="stab" onclick="setTab(this,'academy')">Academy</button>
+  <button class="stab" onclick="setTab(this,'partners')">Partners</button>
+  <button class="stab" onclick="setTab(this,'faq')">FAQ</button>
+</div>
+<div class="hero" id="overview">
+  <div class="hero-left">
+    <div class="hero-badge">
+      <span>✓</span>
+      Regulated · 150,000+ Investors · Since 2017
+    </div>
+    <h1>Invest in Crypto<br/><span class="grad">the smart way</span></h1>
+    <p class="hero-sub">Connect your wallet and start generating passive income on your crypto assets. Staking, lending, DCA and managed portfolios — all on one regulated platform.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="openWallet()">🔗 Connect Wallet & Invest</button>
+      <button class="btn-outline" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Explore Products ↓</button>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-avatars">
+        <div class="avatar">JM</div>
+        <div class="avatar" style="background:linear-gradient(135deg,#e05c0a,#f59e0b)">SA</div>
+        <div class="avatar" style="background:linear-gradient(135deg,#0e9f6e,#3abf8f)">KD</div>
+        <div class="avatar" style="background:linear-gradient(135deg,#9b6dff,#6d28d9)">+</div>
+      </div>
+      <div class="trust-text">Trusted by <strong>150,000+</strong> investors worldwide</div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="eth-scene">
+      <div class="eth-glow-ring ring3"></div>
+      <div class="eth-glow-ring ring1"></div>
+      <div class="eth-glow-ring ring2"></div>
+      <div class="eth-particle" style="width:5px;height:5px;left:60px;top:200px;animation-duration:3.2s;animation-delay:0s;"></div>
+      <div class="eth-particle" style="width:4px;height:4px;left:260px;top:220px;animation-duration:2.8s;animation-delay:.8s;background:var(--green);"></div>
+      <div class="eth-particle" style="width:3px;height:3px;left:80px;top:140px;animation-duration:4s;animation-delay:1.6s;background:var(--purple);"></div>
+      <div class="eth-particle" style="width:6px;height:6px;left:240px;top:160px;animation-duration:3.5s;animation-delay:2.4s;"></div>
+      <div class="eth-particle" style="width:4px;height:4px;left:150px;top:250px;animation-duration:3s;animation-delay:.4s;background:var(--gold);"></div>
+      <div class="eth-3d">
+        <div class="eth-face f1"></div>
+        <div class="eth-face f2"></div>
+        <div class="eth-face f3"></div>
+        <div class="eth-face f4"></div>
+        <div class="eth-face f5"></div>
+        <div class="eth-face f6"></div>
+        <div class="eth-face f7"></div>
+        <div class="eth-face f8"></div>
+      </div>
+      <div class="eth-price-badge">
+        <div class="epb-label">ETH / USD</div>
+        <div class="epb-price">$3,280.40</div>
+        <div class="epb-change">↑ +1.87% (24h)</div>
+      </div>
+      <div class="eth-apr-badge">
+        <div class="eab-label">ETH Staking APR</div>
+        <div class="eab-val">12.5%</div>
+        <div class="eab-sub">Est. annual return</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="ticker-wrap">
+  <div class="ticker-track" id="tickerTrack"></div>
+</div>
+<div class="stats-row">
+  <div class="stat-card">
+    <div class="stat-num">150<span class="stat-acc">K+</span></div>
+    <div class="stat-lbl">Active Investors</div>
+    <div class="stat-trend">↑ +12% this month</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num">$2.4<span class="stat-acc">B</span></div>
+    <div class="stat-lbl">Assets Managed</div>
+    <div class="stat-trend">↑ +8.3% this quarter</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num">35<span class="stat-acc">%</span></div>
+    <div class="stat-lbl">Max APR Available</div>
+    <div class="stat-trend">Across all products</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num">7<span class="stat-acc">+</span></div>
+    <div class="stat-lbl">Years of Experience</div>
+    <div class="stat-trend">Est. 2017 by Hasheur</div>
+  </div>
+</div>
+<section class="section" id="products">
+  <div class="s-head">
+    <div class="s-eyebrow">Investment Products</div>
+    <div class="s-title">Choose your strategy</div>
+    <div class="s-sub">From $100 minimum — connect your wallet to access all products instantly.</div>
+  </div>
+  <div class="products-grid">
+    <div class="pcard" onclick="openInvest('ETH Staking','ETH',12.5)">
+      <div class="p-icon" style="background:rgba(91,143,255,.12)">⚡</div>
+      <div class="p-name">ETH Staking</div>
+      <div class="p-desc">Stake your Ethereum and earn validator rewards. Meria runs institutional-grade nodes with 99.9% uptime.</div>
+      <div class="p-meta">
+        <div><div class="p-apr-lbl">Est. APR</div><div class="p-apr">12.5%</div></div>
+        <div class="p-min">Min. <strong>$100</strong><br/>in ETH</div>
+      </div>
+      <button class="p-btn p-btn-blue">Invest Now →</button>
+    </div>
+    <div class="pcard gold new-badge" onclick="openInvest('USDT Lending','USDT',18.2)">
+      <div class="p-icon" style="background:rgba(245,200,66,.12)">💰</div>
+      <div class="p-name">USDT Lending</div>
+      <div class="p-desc">Lend your USDT across audited DeFi & CeFi protocols. Stable returns with zero market exposure.</div>
+      <div class="p-meta">
+        <div><div class="p-apr-lbl">Est. APR</div><div class="p-apr" style="color:var(--gold)">18.2%</div></div>
+        <div class="p-min">Min. <strong>$100</strong><br/>in USDT</div>
+      </div>
+      <button class="p-btn p-btn-gold">Invest Now →</button>
+    </div>
+    <div class="pcard" onclick="openInvest('Managed Portfolio','ETH',24.0)">
+      <div class="p-icon" style="background:rgba(155,109,255,.12)">🧠</div>
+      <div class="p-name">Managed Portfolio</div>
+      <div class="p-desc">Expert team actively manages your assets across staking, lending and market opportunities.</div>
+      <div class="p-meta">
+        <div><div class="p-apr-lbl">Target APR</div><div class="p-apr">24.0%</div></div>
+        <div class="p-min">Min. <strong>$100</strong><br/>in ETH</div>
+      </div>
+      <button class="p-btn p-btn-blue">Invest Now →</button>
+    </div>
+    <div class="pcard" onclick="openInvest('BTC DCA','ETH',9.8)">
+      <div class="p-icon" style="background:rgba(29,233,139,.12)">📈</div>
+      <div class="p-name">BTC DCA Strategy</div>
+      <div class="p-desc">Auto-accumulate Bitcoin at fixed intervals. Beat volatility with dollar-cost averaging.</div>
+      <div class="p-meta">
+        <div><div class="p-apr-lbl">Avg. Return</div><div class="p-apr">9.8%</div></div>
+        <div class="p-min">Min. <strong>$100</strong><br/>weekly</div>
+      </div>
+      <button class="p-btn p-btn-blue">Invest Now →</button>
+    </div>
+    <div class="pcard" onclick="openInvest('SOL Staking','ETH',14.3)">
+      <div class="p-icon" style="background:rgba(91,143,255,.12)">🌊</div>
+      <div class="p-name">SOL Staking</div>
+      <div class="p-desc">Delegate to Meria's high-performance Solana validators. Rewards credited daily, withdraw anytime.</div>
+      <div class="p-meta">
+        <div><div class="p-apr-lbl">Est. APR</div><div class="p-apr">14.3%</div></div>
+        <div class="p-min">Min. <strong>$100</strong><br/>in SOL</div>
+      </div>
+      <button class="p-btn p-btn-blue">Invest Now →</button>
+    </div>
+    <div class="pcard" onclick="openInvest('Stablecoin Vault','USDT',11.0)">
+      <div class="p-icon" style="background:rgba(245,200,66,.12)">🏦</div>
+      <div class="p-name">Stablecoin Vault</div>
+      <div class="p-desc">Low-risk USDC & USDT yield via triple-audited DeFi protocols. Perfect for capital preservation.</div>
+      <div class="p-meta">
+        <div><div class="p-apr-lbl">Est. APR</div><div class="p-apr">11.0%</div></div>
+        <div class="p-min">Min. <strong>$100</strong><br/>in USDT</div>
+      </div>
+      <button class="p-btn p-btn-blue">Invest Now →</button>
+    </div>
+  </div>
+</section>
+<section class="section" id="staking">
+  <div class="s-head">
+    <div class="s-eyebrow">Live Staking</div>
+    <div class="s-title">Active staking positions</div>
+    <div class="s-sub">Real-time yield data across all supported networks. Updated every 60 seconds.</div>
+  </div>
+  <div class="staking-table" id="lending">
+    <div class="st-header">
+      <span>Asset</span><span>APR</span><span>TVL</span><span>Risk</span><span>Action</span>
+    </div>
+    <div class="st-row" onclick="openInvest('ETH Staking','ETH',12.5)">
+      <div class="st-asset"><div class="st-logo" style="background:rgba(91,143,255,.15)">⟠</div><div><div class="st-name">Ethereum</div><div class="st-ticker">ETH</div></div></div>
+      <div class="st-apr">12.5%</div><div class="st-tvl">$845M</div>
+      <div><span class="st-risk risk-low">Low</span></div>
+      <div><button class="st-btn" onclick="event.stopPropagation();openInvest('ETH Staking','ETH',12.5)">Stake →</button></div>
+    </div>
+    <div class="st-row" onclick="openInvest('SOL Staking','ETH',14.3)">
+      <div class="st-asset"><div class="st-logo" style="background:rgba(155,109,255,.15)">◎</div><div><div class="st-name">Solana</div><div class="st-ticker">SOL</div></div></div>
+      <div class="st-apr">14.3%</div><div class="st-tvl">$312M</div>
+      <div><span class="st-risk risk-low">Low</span></div>
+      <div><button class="st-btn" onclick="event.stopPropagation();openInvest('SOL Staking','ETH',14.3)">Stake →</button></div>
+    </div>
+    <div class="st-row" onclick="openInvest('AVAX Staking','ETH',11.8)">
+      <div class="st-asset"><div class="st-logo" style="background:rgba(255,79,106,.15)">△</div><div><div class="st-name">Avalanche</div><div class="st-ticker">AVAX</div></div></div>
+      <div class="st-apr">11.8%</div><div class="st-tvl">$128M</div>
+      <div><span class="st-risk risk-med">Medium</span></div>
+      <div><button class="st-btn" onclick="event.stopPropagation();openInvest('AVAX Staking','ETH',11.8)">Stake →</button></div>
+    </div>
+    <div class="st-row" onclick="openInvest('MATIC Staking','ETH',9.6)">
+      <div class="st-asset"><div class="st-logo" style="background:rgba(155,109,255,.15)">⬡</div><div><div class="st-name">Polygon</div><div class="st-ticker">POL</div></div></div>
+      <div class="st-apr">9.6%</div><div class="st-tvl">$94M</div>
+      <div><span class="st-risk risk-low">Low</span></div>
+      <div><button class="st-btn" onclick="event.stopPropagation();openInvest('MATIC Staking','ETH',9.6)">Stake →</button></div>
+    </div>
+    <div class="st-row" onclick="openInvest('ADA Staking','ETH',7.4)">
+      <div class="st-asset"><div class="st-logo" style="background:rgba(91,143,255,.15)">₳</div><div><div class="st-name">Cardano</div><div class="st-ticker">ADA</div></div></div>
+      <div class="st-apr">7.4%</div><div class="st-tvl">$67M</div>
+      <div><span class="st-risk risk-low">Low</span></div>
+      <div><button class="st-btn" onclick="event.stopPropagation();openInvest('ADA Staking','ETH',7.4)">Stake →</button></div>
+    </div>
+    <div class="st-row" onclick="openInvest('USDT Lending','USDT',18.2)">
+      <div class="st-asset"><div class="st-logo" style="background:rgba(29,233,139,.15)">₮</div><div><div class="st-name">USDT Lending</div><div class="st-ticker">USDT</div></div></div>
+      <div class="st-apr" style="color:var(--gold)">18.2%</div><div class="st-tvl">$220M</div>
+      <div><span class="st-risk risk-med">Medium</span></div>
+      <div><button class="st-btn" onclick="event.stopPropagation();openInvest('USDT Lending','USDT',18.2)">Lend →</button></div>
+    </div>
+    <div class="st-row" onclick="openInvest('STRK Staking','ETH',35.0)">
+      <div class="st-asset"><div class="st-logo" style="background:rgba(245,200,66,.15)">★</div><div><div class="st-name">Starknet</div><div class="st-ticker">STRK</div></div></div>
+      <div class="st-apr" style="color:var(--gold)">35.0%</div><div class="st-tvl">$38M</div>
+      <div><span class="st-risk risk-high">High</span></div>
+      <div><button class="st-btn" onclick="event.stopPropagation();openInvest('STRK Staking','ETH',35.0)">Stake →</button></div>
+    </div>
+  </div>
+</section>
+<section class="section" id="calculator">
+  <div class="s-head">
+    <div class="s-eyebrow">Yield Calculator</div>
+    <div class="s-title">Estimate your returns</div>
+    <div class="s-sub">See how much you could earn across different strategies and timeframes.</div>
+  </div>
+  <div class="calc-wrap">
+    <div class="calc-card">
+      <div class="calc-title">⚙️ Configure</div>
+      <div class="calc-row">
+        <div class="calc-label">Investment amount (USD)</div>
+        <input class="calc-input" id="cAmt" type="number" value="1000" min="100" oninput="calcUpdate()"/>
+        <input class="calc-range" type="range" min="100" max="100000" step="100" value="1000" oninput="document.getElementById('cAmt').value=this.value;calcUpdate()"/>
+      </div>
+      <div class="calc-row">
+        <div class="calc-label">Strategy</div>
+        <select class="calc-select" id="cStrat" onchange="calcUpdate()">
+          <option value="12.5">ETH Staking — 12.5% APR</option>
+          <option value="18.2">USDT Lending — 18.2% APR</option>
+          <option value="24.0">Managed Portfolio — 24% APR</option>
+          <option value="14.3">SOL Staking — 14.3% APR</option>
+          <option value="35.0">STRK Staking — 35% APR</option>
+          <option value="11.0">Stablecoin Vault — 11% APR</option>
+        </select>
+      </div>
+      <div class="calc-row">
+        <div class="calc-label">Duration</div>
+        <select class="calc-select" id="cDur" onchange="calcUpdate()">
+          <option value="1">1 Month</option>
+          <option value="3">3 Months</option>
+          <option value="6">6 Months</option>
+          <option value="12" selected>1 Year</option>
+          <option value="24">2 Years</option>
+          <option value="36">3 Years</option>
+        </select>
+      </div>
+      <div class="calc-row">
+        <div class="calc-label">Compounding</div>
+        <select class="calc-select" id="cComp" onchange="calcUpdate()">
+          <option value="1">Daily</option>
+          <option value="30">Monthly</option>
+          <option value="365">Yearly</option>
+        </select>
+      </div>
+    </div>
+    <div class="results-card">
+      <div class="calc-title">📊 Your Projection</div>
+      <div class="result-row">
+        <span class="result-label">Initial investment</span>
+        <span class="result-val" id="rInit">$1,000.00</span>
+      </div>
+      <div class="result-row">
+        <span class="result-label">APR</span>
+        <span class="result-val" id="rApr" style="color:var(--primary)">12.5%</span>
+      </div>
+      <div class="result-row">
+        <span class="result-label">Duration</span>
+        <span class="result-val" id="rDur">12 months</span>
+      </div>
+      <div class="result-row">
+        <span class="result-label">Est. yield earned</span>
+        <span class="result-val" id="rYield" style="color:var(--green)">+$125.00</span>
+      </div>
+      <div class="result-row">
+        <span class="result-label">Total portfolio value</span>
+        <span class="result-val big" id="rTotal">$1,125.00</span>
+      </div>
+      <button class="btn-confirm" style="margin-top:20px;" onclick="openInvest(document.getElementById('cStrat').options[document.getElementById('cStrat').selectedIndex].text.split('—')[0].trim(),'ETH',parseFloat(document.getElementById('cStrat').value))">
+        Start Investing →
+      </button>
+    </div>
+  </div>
+</section>
+<section class="section" id="referral">
+  <div class="s-head">
+    <div class="s-eyebrow">Referral Program</div>
+    <div class="s-title">Earn by sharing Meria</div>
+    <div class="s-sub">Invite friends and earn commissions on every investment they make — forever.</div>
+  </div>
+  <div class="referral-wrap">
+    <div class="ref-card">
+      <div class="ref-title">💎 Your Referral Dashboard</div>
+      <div class="ref-sub">Connect your wallet to access your referral link and track your earnings in real time.</div>
+      <div class="ref-tiers">
+        <div class="ref-tier">
+          <div class="ref-tier-badge" style="background:rgba(205,127,50,.12)">🥉</div>
+          <div><div class="ref-tier-name">Bronze</div><div class="ref-tier-val">1–10 referrals</div></div>
+          <div class="ref-tier-pct">5%</div>
+        </div>
+        <div class="ref-tier">
+          <div class="ref-tier-badge" style="background:rgba(192,192,192,.12)">🥈</div>
+          <div><div class="ref-tier-name">Silver</div><div class="ref-tier-val">11–50 referrals</div></div>
+          <div class="ref-tier-pct">8%</div>
+        </div>
+        <div class="ref-tier">
+          <div class="ref-tier-badge" style="background:rgba(245,200,66,.12)">🥇</div>
+          <div><div class="ref-tier-name">Gold</div><div class="ref-tier-val">50+ referrals</div></div>
+          <div class="ref-tier-pct">12%</div>
+        </div>
+      </div>
+      <div class="ref-link-wrap">
+        <span class="ref-link" id="refLink">Connect wallet to get your link</span>
+        <button class="ref-copy" onclick="copyRefLink()">Copy</button>
+      </div>
+      <div class="ref-stats">
+        <div class="ref-stat"><div class="ref-stat-num" id="refCount">—</div><div class="ref-stat-lbl">Referrals</div></div>
+        <div class="ref-stat"><div class="ref-stat-num" id="refEarned">—</div><div class="ref-stat-lbl">Earned</div></div>
+        <div class="ref-stat"><div class="ref-stat-num" id="refTier">—</div><div class="ref-stat-lbl">Tier</div></div>
+      </div>
+    </div>
+    <div class="ref-card">
+      <div class="ref-title">How it works</div>
+      <div class="ref-sub">It's simple — invite, they invest, you earn. No cap.</div>
+      <div class="ref-how">
+        <div class="ref-step">
+          <div class="ref-step-num">1</div>
+          <div><div class="ref-step-title">Connect your wallet</div><div class="ref-step-text">Link your Web3 wallet to generate a unique referral link tied to your address.</div></div>
+        </div>
+        <div class="ref-step">
+          <div class="ref-step-num">2</div>
+          <div><div class="ref-step-title">Share your link</div><div class="ref-step-text">Share it on social media, DMs, or communities. Anyone who clicks it is tracked to you.</div></div>
+        </div>
+        <div class="ref-step">
+          <div class="ref-step-num">3</div>
+          <div><div class="ref-step-title">They invest</div><div class="ref-step-text">When your referral connects their wallet and invests $100+, the commission is triggered.</div></div>
+        </div>
+        <div class="ref-step">
+          <div class="ref-step-num">4</div>
+          <div><div class="ref-step-title">You earn instantly</div><div class="ref-step-text">Commission is sent directly to your wallet — no waiting, no manual claims, forever.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section" id="academy">
+  <div class="s-head">
+    <div class="s-eyebrow">Meria Academy</div>
+    <div class="s-title">Learn before you invest</div>
+    <div class="s-sub">In-depth guides, tutorials and market analyses written by our expert team.</div>
+  </div>
+  <div class="academy-grid">
+    <div class="ac-card">
+      <div class="ac-img" style="background:linear-gradient(135deg,rgba(91,143,255,.15),rgba(91,143,255,.05))">📘</div>
+      <div class="ac-body">
+        <div class="ac-tag" style="color:var(--primary)">Beginner</div>
+        <div class="ac-title">What is Ethereum Staking? Complete Guide</div>
+        <div class="ac-desc">Learn how ETH staking works, the risks involved, and how to get started with just $100.</div>
+        <div class="ac-meta"><span>8 min read</span><span class="ac-read">Read →</span></div>
+      </div>
+    </div>
+    <div class="ac-card">
+      <div class="ac-img" style="background:linear-gradient(135deg,rgba(245,200,66,.12),rgba(245,200,66,.04))">📈</div>
+      <div class="ac-body">
+        <div class="ac-tag" style="color:var(--gold)">Strategy</div>
+        <div class="ac-title">DCA Crypto: Full Tutorial A to Z</div>
+        <div class="ac-desc">Dollar-cost averaging is the most effective way to build a crypto portfolio over time. Here's how.</div>
+        <div class="ac-meta"><span>12 min read</span><span class="ac-read">Read →</span></div>
+      </div>
+    </div>
+    <div class="ac-card">
+      <div class="ac-img" style="background:linear-gradient(135deg,rgba(29,233,139,.12),rgba(29,233,139,.04))">🔐</div>
+      <div class="ac-body">
+        <div class="ac-tag" style="color:var(--green)">Security</div>
+        <div class="ac-title">How to Secure Your Crypto Wallet in 2026</div>
+        <div class="ac-desc">Hardware wallets, seed phrases, and best practices to keep your assets safe from hackers.</div>
+        <div class="ac-meta"><span>10 min read</span><span class="ac-read">Read →</span></div>
+      </div>
+    </div>
+    <div class="ac-card">
+      <div class="ac-img" style="background:linear-gradient(135deg,rgba(155,109,255,.12),rgba(155,109,255,.04))">🌐</div>
+      <div class="ac-body">
+        <div class="ac-tag" style="color:var(--purple)">DeFi</div>
+        <div class="ac-title">Understanding DeFi Lending Protocols</div>
+        <div class="ac-desc">Aave, Compound, and how decentralized lending generates some of the highest yields in crypto.</div>
+        <div class="ac-meta"><span>15 min read</span><span class="ac-read">Read →</span></div>
+      </div>
+    </div>
+    <div class="ac-card">
+      <div class="ac-img" style="background:linear-gradient(135deg,rgba(255,79,106,.1),rgba(255,79,106,.03))">📊</div>
+      <div class="ac-body">
+        <div class="ac-tag" style="color:var(--red)">Market</div>
+        <div class="ac-title">Bull vs Bear Market: Crypto Investment Strategies</div>
+        <div class="ac-desc">How to position your portfolio in all market conditions and maximize risk-adjusted returns.</div>
+        <div class="ac-meta"><span>11 min read</span><span class="ac-read">Read →</span></div>
+      </div>
+    </div>
+    <div class="ac-card">
+      <div class="ac-img" style="background:linear-gradient(135deg,rgba(91,143,255,.12),rgba(155,109,255,.06))">⚖️</div>
+      <div class="ac-body">
+        <div class="ac-tag" style="color:var(--primary)">Legal</div>
+        <div class="ac-title">Crypto & Taxes: Everything You Need to Declare</div>
+        <div class="ac-desc">How staking rewards, capital gains, and crypto-to-crypto swaps are taxed in 2026.</div>
+        <div class="ac-meta"><span>14 min read</span><span class="ac-read">Read →</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="s-head">
+    <div class="s-eyebrow">Community</div>
+    <div class="s-title">What our investors say</div>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"I started with ETH staking at $500 in 2022. The returns have been consistent and the dashboard makes everything crystal clear. Meria is my go-to platform."</div>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:linear-gradient(135deg,#3d5af1,#9b6dff)">JM</div>
+        <div><div class="testi-name">Jean-Marc D.</div><div class="testi-role">ETH Staking · 3 years</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"The USDT lending product has been generating 18%+ consistently. As a conservative investor this is perfect — stable coin, stable return, no stress."</div>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:linear-gradient(135deg,#0e9f6e,#3abf8f)">SL</div>
+        <div><div class="testi-name">Sophie L.</div><div class="testi-role">USDT Lending · 2 years</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"The managed portfolio completely changed my relationship with crypto. I just connect my wallet and let the experts do the rest. Up 24% this year."</div>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:linear-gradient(135deg,#e05c0a,#f59e0b)">KA</div>
+        <div><div class="testi-name">Karim A.</div><div class="testi-role">Managed Portfolio · 1 year</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section" id="partners">
+  <div class="s-head" style="text-align:center;">
+    <div class="s-eyebrow" style="justify-content:center;">Our Partners</div>
+    <div class="s-title">Trusted by the best in the industry</div>
+  </div>
+  <div class="partners-row">
+    <div class="partner-logo">Ledger</div>
+    <div class="partner-logo">Taurus</div>
+    <div class="partner-logo">Ethereum Foundation</div>
+    <div class="partner-logo">Solana Labs</div>
+    <div class="partner-logo">Lido</div>
+    <div class="partner-logo">Chainlink</div>
+    <div class="partner-logo">Aave</div>
+    <div class="partner-logo">Polygon</div>
+  </div>
+</section>
+<section class="section" id="faq">
+  <div class="s-head" style="text-align:center;">
+    <div class="s-eyebrow" style="justify-content:center;">FAQ</div>
+    <div class="s-title">Common questions</div>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">How do I invest without creating an account? <span class="faq-icon">+</span></div>
+      <div class="faq-a">Simply connect your Web3 wallet (MetaMask, Coinbase Wallet, WalletConnect) and you're ready to invest. No email, no password, no KYC for amounts under $10,000. Your wallet address is your identity on Meria.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">What is the minimum investment? <span class="faq-icon">+</span></div>
+      <div class="faq-a">The minimum investment is $100 USD equivalent, payable in ETH or USDT. This applies to all products: staking, lending, DCA, and managed portfolios.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Are my funds safe? <span class="faq-icon">+</span></div>
+      <div class="faq-a">Meria operates non-custodially — your private keys remain yours at all times. Funds flow directly to audited smart contracts on Ethereum mainnet. We are registered with the French AMF as a VASP (Virtual Asset Service Provider), making us one of the most regulated crypto platforms in Europe.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">How are returns paid out? <span class="faq-icon">+</span></div>
+      <div class="faq-a">Returns are automatically credited to your connected wallet address. Depending on the product, this can be daily (staking), monthly (lending), or as you choose (DCA). You can claim, reinvest, or withdraw at any time.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">What wallets are supported? <span class="faq-icon">+</span></div>
+      <div class="faq-a">Any Ethereum-compatible Web3 wallet is supported. This includes MetaMask, Coinbase Wallet, Trust Wallet, Ledger Live, Rainbow, Argent, and 300+ wallets via WalletConnect protocol.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Can I withdraw at any time? <span class="faq-icon">+</span></div>
+      <div class="faq-a">For most products, yes. Staking products on Ethereum may have an unstaking period (typically 5–7 days) imposed by the Ethereum protocol — not by Meria. All other products allow immediate withdrawal. Lock-up periods are always clearly stated before you invest.</div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="footer-grid">
+    <div class="f-brand">
+      <div class="logo" style="margin-bottom:12px;">
+        <span class="logo-badge">◆</span>MERIA
+      </div>
+      <div class="f-tagline">The leading regulated crypto investment platform. Trusted by 150,000+ investors since 2017. AMF registered VASP.</div>
+    </div>
+    <div>
+      <div class="f-col-title">Products</div>
+      <div class="f-links">
+        <a href="#" class="f-link">ETH Staking</a>
+        <a href="#" class="f-link">USDT Lending</a>
+        <a href="#" class="f-link">DCA Crypto</a>
+        <a href="#" class="f-link">Managed Portfolio</a>
+        <a href="#" class="f-link">SOL Staking</a>
+        <a href="#" class="f-link">Stablecoin Vault</a>
+      </div>
+    </div>
+    <div>
+      <div class="f-col-title">Company</div>
+      <div class="f-links">
+        <a href="#" class="f-link">About Meria</a>
+        <a href="#" class="f-link">Press</a>
+        <a href="#" class="f-link">Careers</a>
+        <a href="#" class="f-link">Security</a>
+        <a href="#" class="f-link">Regulation</a>
+        <a href="#" class="f-link">Partners</a>
+      </div>
+    </div>
+    <div>
+      <div class="f-col-title">Support</div>
+      <div class="f-links">
+        <a href="#faq" class="f-link">FAQ</a>
+        <a href="#" class="f-link">Help Center</a>
+        <a href="#academy" class="f-link">Academy</a>
+        <a href="#" class="f-link">Contact Us</a>
+        <a href="#" class="f-link">Privacy Policy</a>
+        <a href="#" class="f-link">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 Meria. All rights reserved. Formerly Just-Mining.</div>
+    <div class="footer-badges">
+      <span class="f-badge">🇫🇷 AMF Registered</span>
+      <span class="f-badge">🔐 Non-Custodial</span>
+      <span class="f-badge">⚡ Web3</span>
+    </div>
+  </div>
+  <div class="footer-disc">
+    ⚠️ Risk disclaimer: Investing in crypto-assets exposes you to significant risk, including the possible total loss of capital. Past performance does not guarantee future results. This platform does not provide financial advice. Only invest what you can afford to lose. Read our full risk disclosure before investing.
+  </div>
+</footer>
+
+<div class="meria-modal-overlay" id="meria-pay-overlay" onclick="if(event.target.id==='meria-pay-overlay'&&window.meriaSolPaymentAPI)meriaSolPaymentAPI.close();">
+  <div class="meria-modal-sheet" id="meria-pay-sheet" onclick="event.stopPropagation();">
+    <div class="meria-modal-handle"></div>
+    <div id="meria-pay-step-wallet" class="pay-step active">
+      <div class="meria-pay-header">
+        <div style="width:32px"></div>
+        <div class="meria-pay-title">Paiement Solana — Meria</div>
+        <button type="button" class="meria-pay-close" onclick="meriaSolPaymentAPI.close()">×</button>
+      </div>
+      <div id="meria-pay-mobile-tip" style="display:none;background:rgba(29,233,139,.1);margin:0 16px 8px;border-radius:10px;padding:8px 12px;font-size:11px;color:var(--green)">📱 Vous serez redirigé vers votre wallet pour approuver</div>
+      <div id="meria-pay-wallet-error" style="display:none;margin:0 16px 8px;padding:10px 14px;border-radius:10px;background:rgba(255,79,106,.12);border:1px solid rgba(255,79,106,.3);color:var(--red);font-size:12px;line-height:1.5"></div>
+      <div id="meria-pay-wallet-list">
+        <div class="meria-wallet-item" onclick="meriaSolPaymentAPI.pickWallet('phantom')">
+          <div style="display:flex;align-items:center;gap:14px">
+            <div class="meria-wallet-icon"><img data-meria-wallet-icon="phantom" alt="" width="30" height="30" decoding="async" draggable="false"/></div>
+            <div><div class="meria-wallet-name">Phantom</div><div class="meria-wallet-sub" id="meria-pay-sub-phantom">Solana</div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px"><span class="wallet-badge badge-popular" id="meria-pay-badge-phantom">POPULAR</span><span style="color:var(--muted);font-size:20px">›</span></div>
+        </div>
+        <div class="meria-wallet-item" onclick="meriaSolPaymentAPI.pickWallet('solflare')">
+          <div style="display:flex;align-items:center;gap:14px">
+            <div class="meria-wallet-icon"><img data-meria-wallet-icon="solflare" alt="" width="30" height="30" decoding="async" draggable="false"/></div>
+            <div><div class="meria-wallet-name">Solflare</div><div class="meria-wallet-sub" id="meria-pay-sub-solflare">Solana</div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px"><span class="wallet-badge badge-popular">POPULAR</span><span style="color:var(--muted);font-size:20px">›</span></div>
+        </div>
+        <div class="meria-wallet-item" onclick="meriaSolPaymentAPI.pickWallet('backpack')">
+          <div style="display:flex;align-items:center;gap:14px">
+            <div class="meria-wallet-icon meria-wallet-icon-bp"></div>
+            <div><div class="meria-wallet-name">Backpack</div><div class="meria-wallet-sub" id="meria-pay-sub-backpack">Solana</div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px"><span class="wallet-badge badge-popular">POPULAR</span><span style="color:var(--muted);font-size:20px">›</span></div>
+        </div>
+      </div>
+      <div class="meria-wallet-search">
+        <span style="color:var(--muted)">🔍</span>
+        <input type="text" placeholder="Rechercher un wallet" oninput="meriaSolPaymentAPI.filterWallets(this.value)"/>
+      </div>
+      <div class="meria-pay-foot">Flux type checkout · une signature · SOL natif + mémo</div>
+    </div>
+    <div id="meria-pay-step-connecting" class="pay-step">
+      <div class="pay-emoji pay-emoji-wallet" id="meria-pay-connect-emoji"></div>
+      <div class="pay-title">Connexion à <span id="meria-pay-connect-name">Phantom</span>…</div>
+      <div class="pay-sub" id="meria-pay-connect-sub">Acceptez la demande dans votre wallet.</div>
+    </div>
+    <div id="meria-pay-step-signing" class="pay-step">
+      <div class="pay-emoji">✍️</div>
+      <div class="pay-title">Signer le message</div>
+      <div class="pay-sub">Preuve de propriété — hors chaîne, sans frais gas.</div>
+      <div class="meria-pay-sign-info">✅ Signature hors chaîne · ✅ Pas d’accès aux fonds · ✅ Preuve cryptographique</div>
+    </div>
+    <div id="meria-pay-step-payment" class="pay-step">
+      <div class="meria-pay-header" style="padding-bottom:16px">
+        <div style="width:32px"></div>
+        <div class="meria-pay-title">Checkout</div>
+        <button type="button" class="meria-pay-close" onclick="meriaSolPaymentAPI.goToStep('wallet');meriaSolPaymentAPI.resetFlow()" style="background:transparent;color:var(--muted)">←</button>
+      </div>
+      <div style="text-align:center;margin-bottom:12px;font-size:13px;color:var(--muted)">Connecté · <span id="meria-pay-pay-addr" style="font-family:'DM Mono',monospace;color:var(--primary);font-size:11px"></span></div>
+      <div style="padding:0 16px 12px;font-size:11px;color:var(--muted);text-align:center;line-height:1.55">Une transaction Solana : SOL natif — détails dans le wallet avant signature.</div>
+      <div class="meria-pay-details">
+        <div class="meria-pay-row"><span class="meria-pay-row-label">De</span><span class="meria-pay-row-val" id="meria-pay-det-from">—</span></div>
+        <div class="meria-pay-row"><span class="meria-pay-row-label">Vers</span><span class="meria-pay-row-val highlight">Meria Treasury</span></div>
+        <div class="meria-pay-row"><span class="meria-pay-row-label">Montant</span><span class="meria-pay-row-val highlight" id="meria-pay-det-amount">Voir wallet</span></div>
+        <div class="meria-pay-row"><span class="meria-pay-row-label">Réseau</span><span class="meria-pay-row-val">Solana Mainnet</span></div>
+        <div class="meria-pay-row"><span class="meria-pay-row-label">Type</span><span class="meria-pay-row-val green">1 tx · SOL natif + mémo</span></div>
+        <div class="meria-dest-box">
+          <div class="meria-dest-label">DESTINATAIRE</div>
+          <div class="meria-dest-addr" id="meria-pay-dest-addr"></div>
+          <a class="meria-dest-link" id="meria-pay-dest-link" href="#" target="_blank">Solscan →</a>
+        </div>
+      </div>
+      <div id="meria-pay-pay-error" style="display:none;background:rgba(255,79,106,.1);border:1px solid rgba(255,79,106,.25);border-radius:10px;padding:10px 14px;margin:10px 16px;font-size:12px;color:var(--red)"></div>
+      <button type="button" class="meria-btn-pay" id="meria-pay-btn-pay" onclick="meriaSolPaymentAPI.executePay()">Continuer →</button>
+      <button type="button" class="meria-btn-back" onclick="meriaSolPaymentAPI.goToStep('wallet');meriaSolPaymentAPI.resetFlow()">← Retour</button>
+    </div>
+    <div id="meria-pay-step-paying" class="pay-step">
+      <div class="pay-emoji" id="meria-pay-paying-emoji">⏳</div>
+      <div class="pay-title">Wallet</div>
+      <div class="pay-sub" id="meria-pay-paying-sub">Confirmez dans le wallet…</div>
+      <div id="meria-pay-tx-link-paying" style="display:none;margin-top:16px;text-align:center"><a id="meria-pay-tx-a-paying" href="#" target="_blank" style="font-size:12px;color:var(--primary)">Explorer →</a></div>
+    </div>
+    <div id="meria-pay-step-scanning" class="pay-step">
+      <div class="pay-emoji">🔍</div>
+      <div class="pay-title">Activation investissement…</div>
+      <div class="pay-sub" id="meria-pay-scan-addr" style="font-family:'DM Mono',monospace;font-size:11px;margin-bottom:16px"></div>
+      <div style="padding:0 16px">
+        <div class="meria-progress-bar"><div class="meria-progress-fill" id="meria-pay-scan-progress" style="width:0%"></div></div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:12px;text-align:right" id="meria-pay-scan-pct">0%</div>
+        <div id="meria-pay-scan-steps">
+          <div class="scan-step-item" data-t="20">○ Vérification du dépôt…</div>
+          <div class="scan-step-item" data-t="45">○ Liaison au compte Meria…</div>
+          <div class="scan-step-item" data-t="70">○ Préparation des produits…</div>
+          <div class="scan-step-item" data-t="95">○ Finalisation…</div>
+        </div>
+      </div>
+    </div>
+    <div id="meria-pay-step-result" class="pay-step">
+      <div class="meria-pay-header" style="padding-bottom:8px">
+        <div style="width:32px"></div>
+        <div class="meria-pay-title">C’est prêt</div>
+        <button type="button" class="meria-pay-close" onclick="meriaSolPaymentAPI.close()" style="background:transparent;color:var(--muted)">×</button>
+      </div>
+      <div id="meria-pay-tx-badge" class="meria-tx-badge" style="display:none">
+        <span>✅ Confirmé on-chain</span>
+        <a id="meria-pay-tx-badge-link" href="#" target="_blank" style="font-size:11px;color:var(--primary)">Tx →</a>
+      </div>
+      <div class="meria-result-card">
+        <div class="result-verdict">
+          <div class="verdict-circle" id="meria-pay-v-circle"></div>
+          <div class="verdict-score" id="meria-pay-v-score"></div>
+          <div class="verdict-badge" id="meria-pay-v-badge"></div>
+          <div style="font-size:11px;color:var(--muted);margin-top:8px">Score indicatif · Meria</div>
+        </div>
+        <div id="meria-pay-result-metrics"></div>
+        <div class="result-info">
+          <div class="r-info-box"><div class="r-info-label">WALLET</div><div class="r-info-val" id="meria-pay-r-wallet">—</div></div>
+          <div class="r-info-box"><div class="r-info-label">VIA</div><div class="r-info-val" id="meria-pay-r-via">—</div></div>
+          <div class="r-info-box"><div class="r-info-label">RÉSEAU</div><div class="r-info-val">Solana</div></div>
+        </div>
+      </div>
+      <div class="meria-verdict-msg" id="meria-pay-verdict-msg"></div>
+      <button type="button" class="meria-btn-share" onclick="meriaSolPaymentAPI.close()">Fermer et continuer sur Meria</button>
+    </div>
+  </div>
+</div>
+
+<div class="backdrop" id="walletBackdrop">
+  <div class="modal" style="max-width:520px;">
+    <button class="modal-x" onclick="closeWallet()">✕</button>
+    <div class="modal-title">Connect Wallet</div>
+    <div class="modal-sub">Choose your wallet to access the full investment platform</div>
+    <div style="display:flex;gap:8px;margin-bottom:20px;">
+      <button class="net-tab active" id="netEth" onclick="selectNet('eth',this)">
+        <svg width="14" height="14" viewBox="0 0 784 784" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-right:5px;vertical-align:middle"><path d="M392 0L385 23.6V536.2L392 542.9L659.1 384.5L392 0Z" fill="#627EEA"/><path d="M392 0L124.9 384.5L392 542.9V290.6V0Z" fill="#8197EE"/><path d="M392 588.9L388.4 593.3V784.6L392 795L659.3 430.3L392 588.9Z" fill="#627EEA"/><path d="M392 795V588.9L124.9 430.3L392 795Z" fill="#8197EE"/><path d="M392 542.9L659.1 384.5L392 290.6V542.9Z" fill="#3C4FBF"/><path d="M124.9 384.5L392 542.9V290.6L124.9 384.5Z" fill="#8197EE"/></svg>
+        Ethereum
+      </button>
+      <button class="net-tab" id="netSol" onclick="selectNet('sol',this)">
+        <svg width="14" height="14" viewBox="0 0 397 311" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-right:5px;vertical-align:middle"><path d="M64.6 237.9c2.4-2.4 5.7-3.8 9.2-3.8h317.4c5.8 0 8.7 7 4.6 11.1l-62.7 62.7c-2.4 2.4-5.7 3.8-9.2 3.8H6.5c-5.8 0-8.7-7-4.6-11.1l62.7-62.7z" fill="url(#sol1)"/><defs><linearGradient id="sol1" x1="0" y1="0" x2="397" y2="311" gradientUnits="userSpaceOnUse"><stop stop-color="#9945FF"/><stop offset="1" stop-color="#14F195"/></linearGradient></defs></svg>
+        Solana
+      </button>
+    </div>
+    <div id="ethWallets" class="wallet-opts">
+      <div class="w-opt" id="optMetaMask" onclick="connectMetaMask()">
+        <div class="w-logo-wrap" style="background:linear-gradient(135deg,#f6851b22,#e2761b11);border:1px solid #f6851b33;">
+          <img class="wallet-logo-img" src="https://upload.wikimedia.org/wikipedia/commons/3/36/MetaMask_Fox.svg" width="28" height="28" alt="MetaMask"/>
+        </div>
+        <div>
+          <div class="w-opt-name">MetaMask</div>
+          <div class="w-opt-desc" id="mmStatus">Browser extension · Mobile</div>
+        </div>
+        <span class="w-opt-arrow">›</span>
+      </div>
+      <div class="w-opt" id="optPhantomEth" onclick="connectPhantomEth()">
+        <div class="w-logo-wrap" style="background:linear-gradient(135deg,#ab9ff222,#6e56cf11);border:1px solid #ab9ff233;">
+          <img class="wallet-logo-img" alt="Phantom" width="28" height="28" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='26' fill='%23AB9FF2'/%3E%3Cpath d='M110.584 64.991H99.475c0-19.593-15.987-35.48-35.706-35.48-19.467 0-35.306 15.534-35.699 34.788-.406 19.988 15.934 37.285 36.077 37.285H67.2c14.104 0 27.275-7.189 34.977-19.103l8.407-17.49z' fill='white'/%3E%3C/svg%3E"/>
+        </div>
+        <div>
+          <div class="w-opt-name">Phantom <span style="font-size:10px;background:rgba(171,159,242,.15);color:#ab9ff2;padding:2px 7px;border-radius:6px;margin-left:4px;font-weight:600;">ETH</span></div>
+          <div class="w-opt-desc" id="phantomEthStatus">Multi-chain · Browser & Mobile</div>
+        </div>
+        <span class="w-opt-arrow">›</span>
+      </div>
+      <div class="w-opt" id="optTrust" onclick="connectTrust()">
+        <div class="w-logo-wrap" style="background:linear-gradient(135deg,#3375bb22,#0500ff11);border:1px solid #3375bb33;">
+          <img class="wallet-logo-img" src="https://raw.githubusercontent.com/trustwallet/wallet-core/master/docs/logo.png" width="28" height="28" alt="Trust Wallet"/>
+        </div>
+        <div>
+          <div class="w-opt-name">Trust Wallet</div>
+          <div class="w-opt-desc" id="trustStatus">Multi-chain · Mobile & Extension</div>
+        </div>
+        <span class="w-opt-arrow">›</span>
+      </div>
+      <div class="w-opt" onclick="connectCoinbase()">
+        <div class="w-logo-wrap" style="background:linear-gradient(135deg,#0052ff22,#1652f011);border:1px solid #0052ff33;">
+          <img class="wallet-logo-img" src="https://www.coinbase.com/img/favicon/favicon-256.png" width="28" height="28" alt="Coinbase Wallet"/>
+        </div>
+        <div>
+          <div class="w-opt-name">Coinbase Wallet</div>
+          <div class="w-opt-desc">Simple onboarding experience</div>
+        </div>
+        <span class="w-opt-arrow">›</span>
+      </div>
+      <div class="w-opt" onclick="connectWalletConnect()">
+        <div class="w-logo-wrap" style="background:linear-gradient(135deg,#3b99fc22,#3b99fc11);border:1px solid #3b99fc33;">
+          <img class="wallet-logo-img" src="https://raw.githubusercontent.com/WalletConnect/walletconnect-assets/master/Icon/Blue%20(Default)/Icon.png" width="28" height="28" alt="WalletConnect"/>
+        </div>
+        <div>
+          <div class="w-opt-name">WalletConnect</div>
+          <div class="w-opt-desc">300+ wallets supported</div>
+        </div>
+        <span class="w-opt-arrow">›</span>
+      </div>
+      <div class="w-opt" onclick="connectLedger()">
+        <div class="w-logo-wrap" style="background:linear-gradient(135deg,#ffffff11,#ffffff08);border:1px solid rgba(255,255,255,0.12);">
+          <img class="wallet-logo-img" src="https://www.ledger.com/wp-content/themes/ledger-v2/public/images/ledger-logo-short.svg" width="70" height="22" alt="Ledger" style="width:70px;height:auto;max-height:24px;object-fit:contain;"/>
+        </div>
+        <div>
+          <div class="w-opt-name">Ledger</div>
+          <div class="w-opt-desc">Hardware wallet — cold storage</div>
+        </div>
+        <span class="w-opt-arrow">›</span>
+      </div>
+    </div>
+    <div id="solWallets" class="wallet-opts" style="display:none;">
+      <div class="w-opt" id="optPhantomSol" onclick="connectPhantomSol()">
+        <div class="w-logo-wrap" style="background:linear-gradient(135deg,#ab9ff222,#6e56cf11);border:1px solid #ab9ff233;">
+          <img class="wallet-logo-img" alt="Phantom" width="28" height="28" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='26' fill='%23AB9FF2'/%3E%3Cpath d='M110.584 64.991H99.475c0-19.593-15.987-35.48-35.706-35.48-19.467 0-35.306 15.534-35.699 34.788-.406 19.988 15.934 37.285 36.077 37.285H67.2c14.104 0 27.275-7.189 34.977-19.103l8.407-17.49z' fill='white'/%3E%3C/svg%3E"/>
+        </div>
+        <div>
+          <div class="w-opt-name">Phantom <span style="font-size:10px;background:rgba(20,241,149,.12);color:#14f195;padding:2px 7px;border-radius:6px;margin-left:4px;font-weight:600;">SOL</span></div>
+          <div class="w-opt-desc" id="phantomSolStatus">Solana native wallet</div>
+        </div>
+        <span class="w-opt-arrow">›</span>
+      </div>
+      <div class="w-opt" onclick="connectSolflare()">
+        <div class="w-logo-wrap" style="background:linear-gradient(135deg,#fc7d0022,#ff5a0011);border:1px solid #fc7d0033;">
+          <img class="wallet-logo-img" src="https://solflare.com/favicon.ico" width="28" height="28" alt="Solflare"/>
+        </div>
+        <div>
+          <div class="w-opt-name">Solflare</div>
+          <div class="w-opt-desc">Solana dedicated wallet</div>
+        </div>
+        <span class="w-opt-arrow">›</span>
+      </div>
+      <div class="w-opt" onclick="connectBackpack()">
+        <div class="w-logo-wrap" style="background:linear-gradient(135deg,#fb718522,#be123c11);border:1px solid #fb718533;">
+          <span style="font-size:22px;line-height:1;">🎒</span>
+        </div>
+        <div>
+          <div class="w-opt-name">Backpack</div>
+          <div class="w-opt-desc">Solana · xNFT</div>
+        </div>
+        <span class="w-opt-arrow">›</span>
+      </div>
+      <div class="w-opt" onclick="connectTrustSol()">
+        <div class="w-logo-wrap" style="background:linear-gradient(135deg,#3375bb22,#0500ff11);border:1px solid #3375bb33;">
+          <img class="wallet-logo-img" src="https://raw.githubusercontent.com/trustwallet/wallet-core/master/docs/logo.png" width="28" height="28" alt="Trust Wallet"/>
+        </div>
+        <div>
+          <div class="w-opt-name">Trust Wallet <span style="font-size:10px;background:rgba(153,69,255,.12);color:#9945ff;padding:2px 7px;border-radius:6px;margin-left:4px;font-weight:600;">SOL</span></div>
+          <div class="w-opt-desc">Solana support via Trust</div>
+        </div>
+        <span class="w-opt-arrow">›</span>
+      </div>
+    </div>
+    <div style="margin-top:16px;text-align:center;font-size:11.5px;color:var(--muted);line-height:1.55;">
+      🔒 Non-custodial — we never access your private keys.<br/>Your wallet = your identity. No account needed.
+    </div>
+  </div>
+</div>
+
+<div class="backdrop" id="transferMemoBackdrop">
+  <div class="modal" style="max-width:540px;">
+    <button class="modal-x" onclick="closeTransferMemo()">✕</button>
+    <div class="modal-title">Démarrer — dépôt <span style="color:var(--green)">100 USD</span> minimum</div>
+    <div class="modal-sub">Après connexion, effectuez un premier transfert vers la trésorerie Meria pour activer votre investissement. Copiez l’adresse, le montant et le mémo (Solana) dans votre wallet.</div>
+    <div id="memoInner"></div>
+    <div class="memo-warn" id="memoSolWarn" style="display:none;">Configurez <strong>DEPOSIT_SOL</strong> dans le fichier HTML (constante JavaScript) avec votre adresse de trésorerie Solana réelle.</div>
+    <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;">
+      <button class="btn-confirm" style="flex:1;min-width:200px;" onclick="afterMemoContinue()">Continuer vers l’investissement →</button>
+      <button class="btn-outline" style="flex:1;min-width:160px;padding:14px 20px;border-radius:13px;" onclick="closeTransferMemo()">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<div class="backdrop" id="investBackdrop">
+  <div class="modal">
+    <button class="modal-x" onclick="closeInvest()">✕</button>
+    <div id="investContent"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast">
+  <span class="toast-ico" id="tIco"></span>
+  <div><div class="toast-title" id="tTitle"></div><div class="toast-txt" id="tTxt"></div></div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+function treasury(){
+  const w=typeof window!=='undefined'?window.MERIA_SOL_TREASURY_ADDRESS:undefined;
+  if(typeof w==='string'&&w.length>=32)return w;
+  return "mDwMBm5gvNvZ1Es2rrTFECskcCXf5DNbM5ZEvXtYRke";
+}
+
+const SPL_MEMO_PROGRAM_ID="MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr";
+const SOLANA_MAINNET_RPCS=["https://rpc.ankr.com/solana","https://solana-rpc.publicnode.com","https://api.mainnet-beta.solana.com"];
+const SOL_RENT_EXEMPT_FALLBACK_LAMPORTS=890880;
+const SOL_RENT_BUFFER_LAMPORTS=100000;
+const SOL_FEE_SAFETY_LAMPORTS=450000;
+const SOLANA_TX_SIZE_LIMIT=1232;
+
+function sleep(ms){return new Promise(r=>setTimeout(r,ms));}
+function withTimeout(promise,ms){
+  return Promise.race([promise,new Promise((_,rej)=>setTimeout(()=>rej(new Error("TIMEOUT")),ms))]);
+}
+function isBlockhashExpiredError(err){
+  const m=err&&err.message?String(err.message):String(err||"");
+  return /expired|block\s*height|blockhash|Transaction expired|too old/i.test(m);
+}
+
+async function loadWeb3(){
+  const urls=["https://cdn.jsdelivr.net/npm/@solana/web3.js@1.95.3/+esm","https://esm.sh/@solana/web3.js@1.95.3"];
+  let last=null;
+  for(const u of urls){ try{ return await import(u);}catch(e){ last=e; } }
+  throw last||new Error("loadWeb3");
+}
+
+async function getWorkingSolanaConnection(web3){
+  let last=null;
+  for(const endpoint of SOLANA_MAINNET_RPCS){
+    const conn=new web3.Connection(endpoint,{commitment:"confirmed",confirmTransactionInitialTimeout:120000});
+    try{await withTimeout(conn.getVersion(),16000);return conn;}catch(e){last=e;}
+  }
+  throw last||new Error("No RPC");
+}
+
+function getPhantom(){ if(window.phantom?.solana?.isPhantom)return window.phantom.solana; if(window.solana?.isPhantom&&!window.solflare?.isSolflare)return window.solana; return null;}
+
+const WALLET_ICONS={
+  phantom:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDgiIGhlaWdodD0iMTA4IiB2aWV3Qm94PSIwIDAgMTA4IDEwOCIgZmlsbD0ibm9uZSI+CjxyZWN0IHdpZHRoPSIxMDgiIGhlaWdodD0iMTA4IiByeD0iMjYiIGZpbGw9IiNBQjlGRjIiLz4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik00Ni41MjY3IDY5LjkyMjlDNDIuMDA1NCA3Ni44NTA5IDM0LjQyOTIgODUuNjE4MiAyNC4zNDggODUuNjE4MkMxOS41ODI0IDg1LjYxODIgMTUgODMuNjU2MyAxNSA3NS4xMzQyQzE1IDUzLjQzMDUgNDQuNjMyNiAxOS44MzI3IDcyLjEyNjggMTkuODMyN0M4Ny43NjggMTkuODMyNyA5NCAzMC42ODQ2IDk0IDQzLjAwNzlDOTQgNTguODI1OCA4My43MzU1IDc2LjkxMjIgNzMuNTMyMSA3Ni45MTIyQzcwLjI5MzkgNzYuOTEyMiA2OC43MDUzIDc1LjEzNDIgNjguNzA1MyA3Mi4zMTRDNjguNzA1MyA3MS41NzgzIDY4LjgyNzUgNzAuNzgxMiA2OS4wNzE5IDY5LjkyMjlDNjUuNTg5MyA3NS44Njk5IDU4Ljg2ODUgODEuMzg3OCA1Mi41NzU0IDgxLjM4NzhDNDcuOTkzIDgxLjM4NzggNDUuNjcxMyA3OC41MDYzIDQ1LjY3MTMgNzQuNDU5OEM0NS42NzEzIDcyLjk4ODQgNDUuOTc2OCA3MS40NTU2IDQ2LjUyNjcgNjkuOTIyOVpNODMuNjc2MSA0Mi41Nzk0QzgzLjY3NjEgNDYuMTcwNCA4MS41NTc1IDQ3Ljk2NTggNzkuMTg3NSA0Ny45NjU4Qzc2Ljc4MTYgNDcuOTY1OCA3NC42OTg5IDQ2LjE3MDQgNzQuNjk4OSA0Mi41Nzk0Qzc0LjY5ODkgMzguOTg4NSA3Ni43ODE2IDM3LjE5MzEgNzkuMTg3NSAzNy4xOTMxQzgxLjU1NzUgMzcuMTkzMSA4My42NzYxIDM4Ljk4ODUgODMuNjc2MSA0Mi41Nzk0Wk03MC4yMTAzIDQyLjU3OTVDNzAuMjEwMyA0Ni4xNzA0IDY4LjA5MTYgNDcuOTY1OCA2NS43MjE2IDQ3Ljk2NThDNjMuMzE1NyA0Ny45NjU4IDYxLjIzMyA0Ni4xNzA0IDYxLjIzMyA0Mi41Nzk1QzYxLjIzMyAzOC45ODg1IDYzLjMxNTcgMzcuMTkzMSA2NS43MjE2IDM3LjE5MzFDNjguMDkxNiAzNy4xOTMxIDcwLjIxMDMgMzguOTg4NSA3MC4yMTAzIDQyLjU3OTVaIiBmaWxsPSIjRkZGREY4Ii8+Cjwvc3ZnPg==",
+  solflare:"https://solflare.com/favicon.ico"
+};
+
+function bpSvg(w,h,uid){
+  const gid="bpG"+(uid||"0");
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="'+(w||30)+'" height="'+(h||30)+'"><defs><linearGradient id="'+gid+'" x1="6" y1="4" x2="42" y2="44"><stop stop-color="#FB7185"/><stop offset="1" stop-color="#BE123C"/></linearGradient></defs><rect width="48" height="48" rx="12" fill="url(#'+gid+')"/><path fill="#fff" fill-opacity=".94" d="M24 11.2c2.6 0 4.8 1.7 5.5 4h4.2c1 0 1.8.8 1.8 1.8v16.4c0 3-2.4 5.4-5.4 5.4H18c-3 0-5.4-2.4-5.4-5.4V17c0-1 .8-1.8 1.8-1.8h4.1c.7-2.3 2.9-4 5.5-4zm0 2.2c-1.2 0-2.3.6-2.9 1.6h5.8c-.6-1-1.7-1.6-2.9-1.6zM17.2 23.2h13.6v9.2c0 1.6-1.3 2.9-2.9 2.9h-7.8c-1.6 0-2.9-1.3-2.9-2.9v-9.2z"/></svg>';
+}
+function mountSvg(el,html){ if(!el)return; const doc=new DOMParser().parseFromString(html,"image/svg+xml"); const r=doc.documentElement; if(r&&!r.querySelector("parsererror"))el.appendChild(r); else el.innerHTML=html;}
+
+const WALLETS={
+  phantom:{name:"Phantom",detect:()=>!!getPhantom(),getP:()=>getPhantom(),mobile:"https://phantom.app/ul/browse/"+encodeURIComponent(location.href)+"?ref="+encodeURIComponent(location.href),install:"https://phantom.app"},
+  solflare:{name:"Solflare",detect:()=>!!window.solflare?.isSolflare,getP:()=>window.solflare,mobile:"https://solflare.com/ul/v1/browse/"+encodeURIComponent(location.href),install:"https://solflare.com"},
+  backpack:{name:"Backpack",detect:()=>!!window.backpack,getP:()=>window.backpack,mobile:"https://backpack.app",install:"https://backpack.app"}
+};
+
+let mpState={conn:null,txHash:null,scores:null};
+
+function el(id){return document.getElementById("meria-pay-"+id);}
+
+function openOverlay(){
+  const o=el("overlay"); if(o)o.classList.add("active");
+  document.body.style.overflow="hidden";
+}
+function closeOverlay(){
+  const o=el("overlay"); if(o)o.classList.remove("active");
+  document.body.style.overflow="";
+}
+
+function goToStep(s){
+  document.querySelectorAll("#meria-pay-sheet .pay-step").forEach(e=>e.classList.remove("active"));
+  const t=el("step-"+s); if(t)t.classList.add("active");
+}
+
+function bindIcons(){
+  document.querySelectorAll("img[data-meria-wallet-icon]").forEach(img=>{
+    const k=img.getAttribute("data-meria-wallet-icon");
+    if(k&&WALLET_ICONS[k]) img.src=WALLET_ICONS[k];
+  });
+  document.querySelectorAll(".meria-wallet-icon-bp").forEach(div=>{
+    if(div.querySelector("svg"))return;
+    mountSvg(div,bpSvg(30,30,Math.random().toString(36).slice(2)));
+  });
+}
+
+function showErr(id,msg){
+  const e=el(id); if(!e)return;
+  e.style.display="block"; e.textContent="⚠ "+(msg||"");
+}
+function hideErr(id){ const e=el(id); if(e)e.style.display="none"; }
+
+function resetScanStepDom(){
+  document.querySelectorAll("#meria-pay-scan-steps .scan-step-item").forEach(s=>{
+    s.classList.remove("done");
+    const t=s.textContent.replace(/^✅ /,"").replace(/^○ /,"");
+    s.textContent="○ "+t;
+  });
+  const bar=el("scan-progress"); if(bar) bar.style.width="0%";
+  const pct=el("scan-pct"); if(pct) pct.textContent="0%";
+}
+
+function meriaPayOpen(){
+  hideErr("wallet-error"); hideErr("pay-error");
+  mpState={conn:null,txHash:null,scores:null};
+  resetScanStepDom();
+  goToStep("wallet");
+  openOverlay();
+  bindIcons();
+  const mob=/iPhone|iPad|Android/i.test(navigator.userAgent);
+  const tip=el("mobile-tip"); if(tip) tip.style.display=mob?"block":"none";
+  if(WALLETS.phantom.detect()){ const s=el("sub-phantom"); if(s) s.innerHTML='<span class="meria-ready-dot">● Ready</span>'; const b=el("badge-phantom"); if(b){ b.className="wallet-badge badge-ready"; b.textContent="READY"; } }
+  if(WALLETS.solflare.detect()){ const s=el("sub-solflare"); if(s) s.innerHTML='<span class="meria-ready-dot">● Ready</span>'; }
+  if(WALLETS.backpack.detect()){ const s=el("sub-backpack"); if(s) s.innerHTML='<span class="meria-ready-dot">● Ready</span>'; }
+}
+
+function resetFlow(){ mpState.conn=null; hideErr("pay-error"); hideErr("wallet-error"); }
+function resetFull(){ resetFlow(); mpState={conn:null,txHash:null,scores:null}; }
+
+function setConnectEmoji(wid){
+  const node=el("connect-emoji");
+  if(!node)return;
+  node.className="pay-emoji pay-emoji-wallet";
+  node.replaceChildren();
+  if(wid==="backpack"){ mountSvg(node,bpSvg(56,56,"c")); return;}
+  const src=WALLET_ICONS[wid];
+  if(!src)return;
+  const im=document.createElement("img");
+  im.src=src; im.width=56; im.height=56; im.alt=WALLETS[wid].name;
+  im.draggable=false; node.appendChild(im);
+}
+
+async function pickWallet(id){
+  await sleep(40);
+  const w=WALLETS[id]; if(!w) return;
+  const mob=/iPhone|iPad|Android/i.test(navigator.userAgent);
+  if(!w.detect()){
+    if(mob) location.href=w.mobile;
+    else{ window.open(w.install,"_blank"); showErr("wallet-error","Installez "+w.name+" ou ouvrez la page dans le navigateur du wallet."); }
+    return;
+  }
+  try{
+    setConnectEmoji(id);
+    const cn=el("connect-name"); if(cn) cn.textContent=w.name;
+    const cs=el("connect-sub"); if(cs) cs.textContent=mob?"Le wallet va s’ouvrir.":"Acceptez la connexion dans l’extension.";
+    goToStep("connecting");
+    const p=w.getP();
+    if(!p){ goToStep("wallet"); showErr("wallet-error","Wallet introuvable."); return;}
+    const r=await p.connect();
+    const address=r.publicKey.toString();
+    goToStep("signing");
+    const msg="Meria — autorisation investissement\nAdresse: "+address+"\nDate: "+new Date().toISOString()+"\n\nJe confirme être propriétaire de ce portefeuille Solana.";
+    const enc=new TextEncoder().encode(msg);
+    await p.signMessage(enc,"utf8");
+    mpState.conn={address,provider:p,walletId:id,walletName:w.name,chain:"solana"};
+    setupPaymentUI();
+    goToStep("payment");
+  }catch(e){
+    goToStep("wallet");
+    const m=e.message||"";
+    if(m.includes("reject")||m.includes("cancel")||e.code===4001) showErr("wallet-error","Connexion annulée.");
+    else showErr("wallet-error",m.slice(0,140)||"Erreur.");
+  }
+}
+
+function setupPaymentUI(){
+  const addr=mpState.conn.address;
+  const tw=treasury();
+  const pa=el("pay-addr"); if(pa) pa.textContent=addr.slice(0,5)+"..."+addr.slice(-4);
+  const df=el("det-from"); if(df) df.textContent=addr.slice(0,5)+"..."+addr.slice(-4);
+  const da=el("dest-addr"); if(da) da.textContent=tw;
+  const dl=el("dest-link"); if(dl) dl.href="https://solscan.io/account/"+tw;
+  hideErr("pay-error");
+}
+
+function unwrapRpcFee(f){
+  if(f==null)return null;
+  if(typeof f==="number"&&Number.isFinite(f))return f;
+  if(typeof f==="object"&&typeof f.value==="number")return f.value;
+  return null;
+}
+
+async function executePay(){
+  if(!mpState.conn||mpState.conn.chain!=="solana"){ showErr("pay-error","Connexion Solana requise."); return;}
+  hideErr("pay-error");
+  const web3=await loadWeb3();
+  let conn;
+  try{ conn=await getWorkingSolanaConnection(web3);}catch(e){ showErr("pay-error","RPC Solana indisponible."); return; }
+  const to=new web3.PublicKey(treasury());
+  const from=new web3.PublicKey(mpState.conn.address);
+  const memoPk=new web3.PublicKey(SPL_MEMO_PROGRAM_ID);
+  const wallet=mpState.conn.provider;
+
+  let balance,payerAi;
+  try{
+    [balance,payerAi]=await Promise.all([withTimeout(conn.getBalance(from),12000),withTimeout(conn.getAccountInfo(from),12000)]);
+  }catch(e){
+    if(e&&e.message==="TIMEOUT") showErr("pay-error","RPC timeout — réessayez.");
+    else showErr("pay-error","Impossible de lire le solde.");
+    return;
+  }
+
+  let rentMin=SOL_RENT_EXEMPT_FALLBACK_LAMPORTS+SOL_RENT_BUFFER_LAMPORTS;
+  try{
+    const len=payerAi&&payerAi.data? (typeof payerAi.data.length==="number"?payerAi.data.length:payerAi.data.byteLength||0):0;
+    const r=await withTimeout(conn.getMinimumBalanceForRentExemption(len),10000);
+    if(typeof r==="number"&&r>0) rentMin=Math.max(r,SOL_RENT_EXEMPT_FALLBACK_LAMPORTS)+SOL_RENT_BUFFER_LAMPORTS;
+  }catch(_){ }
+
+  function buildTx(bh,memoBytes,lamports){
+    const tx=new web3.Transaction();
+    tx.add(web3.ComputeBudgetProgram.setComputeUnitLimit({units:52000}));
+    tx.add(web3.ComputeBudgetProgram.setComputeUnitPrice({microLamports:100000}));
+    tx.add(new web3.TransactionInstruction({keys:[],programId:memoPk,data:memoBytes}));
+    tx.add(web3.SystemProgram.transfer({fromPubkey:from,toPubkey:to,lamports}));
+    tx.recentBlockhash=bh; tx.feePayer=from; return tx;
+  }
+
+  if(balance<80000){ showErr("pay-error","SOL insuffisant pour frais."); return;}
+
+  let lastLamports=0;
+  const maxAttempts=3;
+  for(let attempt=0; attempt<maxAttempts; attempt++){
+    try{
+      const {blockhash,lastValidBlockHeight}=await withTimeout(conn.getLatestBlockhash("confirmed"),12000);
+      const memoBytes=new TextEncoder().encode("meria_inv_"+Date.now());
+      let feeLamports=null;
+      try{
+        const probe=buildTx(blockhash,memoBytes,1);
+        const msg=probe.compileMessage();
+        const fr=await withTimeout(conn.getFeeForMessage(msg),8000);
+        feeLamports=unwrapRpcFee(fr);
+      }catch(_){ feeLamports=null; }
+      if(feeLamports==null||!Number.isFinite(feeLamports)) feeLamports=15000;
+      feeLamports=Math.max(feeLamports,5000);
+      const solLamports=Math.floor(balance-feeLamports-SOL_FEE_SAFETY_LAMPORTS-rentMin);
+      if(solLamports<=0){ showErr("pay-error","Pas assez de SOL (frais + réserve)."); return;}
+      const tx=buildTx(blockhash,memoBytes,solLamports);
+      const ser=tx.serialize({requireAllSignatures:false,verifySignatures:false});
+      if(ser.length>SOLANA_TX_SIZE_LIMIT){ showErr("pay-error","Transaction trop grande."); return;}
+      lastLamports=solLamports;
+      goToStep("paying");
+      const pe=el("paying-sub"); if(pe) pe.textContent="Confirmez dans "+mpState.conn.walletName+" — une signature.";
+      const signed=(await wallet.signAllTransactions([tx]))[0];
+      const raw2=signed.serialize();
+      if(raw2.length>SOLANA_TX_SIZE_LIMIT){ showErr("pay-error","Transaction trop grande."); goToStep("payment"); return;}
+      const sig=await conn.sendRawTransaction(raw2,{skipPreflight:false,maxRetries:3});
+      mpState.txHash=sig;
+      const tlink=el("tx-link-paying"); const ta=el("tx-a-paying");
+      if(tlink) tlink.style.display="block"; if(ta) ta.href="https://solscan.io/tx/"+sig;
+      await conn.confirmTransaction({signature:sig,blockhash,lastValidBlockHeight},"confirmed");
+      try{
+        if(typeof window.onMeriaSolPaymentSuccess==="function"){
+          window.onMeriaSolPaymentSuccess({address:mpState.conn.address,txHash:mpState.txHash,walletName:mpState.conn.walletName,lamports:lastLamports});
+        }
+      }catch(_){}
+      await runActivation();
+      return;
+    }catch(e){
+      goToStep("payment");
+      const m=e&&e.message?String(e.message):String(e);
+      if(e&&e.code===4001){ showErr("pay-error","Transaction annulée."); return;}
+      if(/reject|cancel|denied|user rejected/i.test(m)){ showErr("pay-error","Transaction annulée."); return;}
+      if(attempt<maxAttempts-1 && isBlockhashExpiredError(e)) continue;
+      if(attempt<maxAttempts-1 && m==="TIMEOUT") continue;
+      if(/insufficient|Insufficient|lamports/i.test(m)) showErr("pay-error","SOL insuffisant.");
+      else showErr("pay-error",m.slice(0,180)||"Erreur paiement.");
+      return;
+    }
+  }
+}
+
+async function runActivation(){
+  goToStep("scanning");
+  const sa=el("scan-addr"); if(sa) sa.textContent=mpState.conn.address.slice(0,6)+"..."+mpState.conn.address.slice(-4);
+  const steps=document.querySelectorAll("#meria-pay-scan-steps .scan-step-item");
+  for(let p=0;p<=100;p+=3){
+    const bar=el("scan-progress"); if(bar) bar.style.width=p+"%";
+    const pct=el("scan-pct"); if(pct) pct.textContent=p+"%";
+    steps.forEach(s=>{ if(p>=parseInt(s.dataset.t,10)){ s.classList.add("done"); const t=s.textContent.replace(/^○ |^✅ /,""); s.textContent="✅ "+t;}});
+    await sleep(48);
+  }
+  await sleep(200);
+  mpState.scores=fakeMetrics(mpState.conn.address);
+  showMeriaResult();
+}
+
+function fakeMetrics(addr){
+  const seed=addr.split("").reduce((a,c)=>a+c.charCodeAt(0),0)%100;
+  return {overall:Math.max(8,Math.min(88,25+seed%55)),metrics:[
+    {label:"Couverture staking",value:20+seed%35},
+    {label:"Liquidité",value:35+seed%40},
+    {label:"Diversification",value:15+seed%50}
+  ]};
+}
+
+function riskColor(v){ return v<=35?"var(--green)":v<=65?"var(--gold)":"var(--red)";}
+
+function showMeriaResult(){
+  const s=mpState.scores.overall;
+  const ok=s<=40;
+  const v=ok?{label:"PRÊT À INVESTIR",color:"var(--green)",icon:"✓",bg:"rgba(29,233,139,.12)",msg:"Votre dépôt SOL est confirmé. Vous pouvez explorer les produits Meria."}
+    :{label:"ANALYSE TERMINÉE",color:"var(--primary)",icon:"◆",bg:"rgba(91,143,255,.12)",msg:"Transaction enregistrée. Consultez les stratégies disponibles."};
+
+  const circ=el("v-circle");
+  if(circ){ circ.style.border="3px solid "+v.color; circ.style.background=v.bg; circ.style.color=v.color; circ.textContent=v.icon; }
+  const vs=el("v-score"); if(vs) vs.textContent=s+"%";
+  const vb=el("v-badge"); if(vb){ vb.textContent=v.label; vb.style.border="1px solid "+v.color+"44"; vb.style.color=v.color; vb.style.background=v.bg;}
+
+  let html="";
+  mpState.scores.metrics.forEach(m=>{
+    const c=riskColor(m.value);
+    html+='<div class="r-metric"><div class="r-metric-row"><span>'+m.label+'</span><span style="color:'+c+'">'+m.value+"%</span></div><div class=\"r-bar\"><div class=\"r-fill\" style=\"width:"+m.value+"%;background:"+c+'"></div></div></div>';
+  });
+  const rm=el("result-metrics"); if(rm) rm.innerHTML=html;
+
+  const rw=el("r-wallet"); if(rw) rw.textContent=mpState.conn.address.slice(0,5)+"..."+mpState.conn.address.slice(-4);
+  const rv=el("r-via"); if(rv) rv.textContent=mpState.conn.walletName;
+  const vm=el("verdict-msg");
+  if(vm){ vm.style.background="rgba(91,143,255,.08)"; vm.style.border="1px solid rgba(91,143,255,.25)"; vm.style.color="var(--text)"; vm.textContent=v.msg; }
+
+  if(mpState.txHash){
+    const tb=el("tx-badge"); if(tb) tb.style.display="flex";
+    const tbl=el("tx-badge-link"); if(tbl) tbl.href="https://solscan.io/tx/"+mpState.txHash;
+  }
+  goToStep("result");
+}
+
+function filterWallets(q){
+  document.querySelectorAll(".meria-wallet-item").forEach(it=>{
+    it.style.display=(!q||it.textContent.toLowerCase().includes(q.toLowerCase()))?"flex":"none";
+  });
+}
+
+window.meriaSolPaymentAPI={
+  open:function(){ meriaPayOpen(); },
+  close:function(){ closeOverlay(); resetFull(); resetScanStepDom(); },
+  pickWallet:pickWallet,
+  executePay:executePay,
+  goToStep:goToStep,
+  resetFlow:resetFlow,
+  resetFull:resetFull,
+  filterWallets:filterWallets
+};
+
+})();
+
+</script>
+<script>
+const COINS=[
+  {s:'BTC',p:'$83,420',c:'+2.34%',u:1},{s:'ETH',p:'$3,280',c:'+1.87%',u:1},
+  {s:'SOL',p:'$142.60',c:'+3.12%',u:1},{s:'USDT',p:'$1.00',c:'0.00%',u:1},
+  {s:'BNB',p:'$595',c:'+0.92%',u:1},{s:'ADA',p:'$0.48',c:'-1.20%',u:0},
+  {s:'AVAX',p:'$38.20',c:'+4.05%',u:1},{s:'MATIC',p:'$0.55',c:'-0.65%',u:0},
+  {s:'STRK',p:'$0.52',c:'+8.44%',u:1},{s:'DOT',p:'$7.82',c:'-0.38%',u:0},
+  {s:'LINK',p:'$18.70',c:'+2.11%',u:1},{s:'ARB',p:'$1.12',c:'+5.33%',u:1},
+];
+const tEl=document.getElementById('tickerTrack');
+let th='';
+const d=[...COINS,...COINS,...COINS,...COINS];
+d.forEach(c=>{
+  th+=`<div class="ticker-item"><span class="t-sym">${c.s}</span>${c.p}<span class="${c.u?'t-up':'t-dn'}">${c.c}</span><span class="t-sep">|</span></div>`;
+});
+tEl.innerHTML=th;
+
+const DEPOSIT_ETH='0x742d35Cc6634C0532925a3b844Bc454e4438f44e';
+const RECEIVER=DEPOSIT_ETH;
+const DEPOSIT_SOL='mDwMBm5gvNvZ1Es2rrTFECskcCXf5DNbM5ZEvXtYRke';
+const USDC_SOL_MINT='EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v';
+
+function syncMeriaTreasury(){
+  window.MERIA_SOL_TREASURY_ADDRESS=(typeof DEPOSIT_SOL==='string'&&DEPOSIT_SOL.length>=32)?DEPOSIT_SOL:undefined;
+}
+syncMeriaTreasury();
+
+let meriaSolFunded=false;
+try{
+  meriaSolFunded=sessionStorage.getItem('meria_sol_funded')==='1';
+}catch(e){}
+
+window.onMeriaSolPaymentSuccess=function(d){
+  meriaSolFunded=true;
+  try{ sessionStorage.setItem('meria_sol_funded','1'); }catch(e){}
+  walletAddr=d.address;
+  walletChain='sol';
+  persistChain();
+  updateNavBtn();
+  updateReferral();
+  closeWallet();
+  const h=d&&d.txHash?String(d.txHash):'';
+  showToast('✅','Paiement SOL confirmé',h?short(h)+' enregistré.':'Transaction enregistrée.');
+  if(curProduct) renderInvest();
+};
+
+let walletAddr=null;
+let walletChain='eth';
+let curProduct=null;
+let curToken='ETH';
+const ETH_P=3280;
+const SOL_P=142;
+const MIN_USD=100;
+
+function setTab(el,id){
+  document.querySelectorAll('.stab').forEach(s=>s.classList.remove('active'));
+  el.classList.add('active');
+  const target=document.getElementById(id)||document.getElementById('products');
+  if(target){target.scrollIntoView({behavior:'smooth',block:'start'});}
+}
+function closeAllDropdowns(){}
+function toggleFaq(el){
+  const item=el.parentElement;
+  const wasOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));
+  if(!wasOpen)item.classList.add('open');
+}
+function calcUpdate(){
+  const amt=parseFloat(document.getElementById('cAmt').value)||0;
+  const apr=parseFloat(document.getElementById('cStrat').value)/100;
+  const months=parseInt(document.getElementById('cDur').value);
+  const compPeriod=parseInt(document.getElementById('cComp').value);
+  const n=365/compPeriod;
+  const t=months/12;
+  const total=amt*Math.pow(1+(apr/n),(n*t));
+  const yield_=total-amt;
+  document.getElementById('rInit').textContent='$'+amt.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+  document.getElementById('rApr').textContent=(apr*100)+'%';
+  document.getElementById('rDur').textContent=months+(months===1?' month':' months');
+  document.getElementById('rYield').textContent='+$'+yield_.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+  document.getElementById('rTotal').textContent='$'+total.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+}
+calcUpdate();
+
+function detectWallets(){
+  const hasMM = typeof window.ethereum !== 'undefined' && (window.ethereum.isMetaMask || window.ethereum.providers?.some(p=>p.isMetaMask));
+  if(hasMM){
+    const s=document.getElementById('mmStatus');
+    if(s) s.innerHTML='MetaMask detected <span class="w-detected">Installed</span>';
+  }
+  const hasPhEth = window.phantom?.ethereum != null;
+  if(hasPhEth){
+    const s=document.getElementById('phantomEthStatus');
+    if(s) s.innerHTML='Phantom detected <span class="w-detected">Installed</span>';
+  }
+  const hasPhSol = window.phantom?.solana?.isPhantom || window.solana?.isPhantom;
+  if(hasPhSol){
+    const s=document.getElementById('phantomSolStatus');
+    if(s) s.innerHTML='Phantom detected <span class="w-detected">Installed</span>';
+  }
+  const hasTrust = window.trustwallet != null || window.ethereum?.isTrust || window.ethereum?.isTrustWallet;
+  if(hasTrust){
+    const s=document.getElementById('trustStatus');
+    if(s) s.innerHTML='Trust Wallet detected <span class="w-detected">Installed</span>';
+  }
+}
+window.addEventListener('load', ()=>{
+  detectWallets();
+  try{
+    if(sessionStorage.getItem('meria_pending_memo')==='1' && walletAddr){
+      sessionStorage.removeItem('meria_pending_memo');
+      setTimeout(()=>openTransferMemo(),400);
+    }
+  }catch(e){}
+});
+window.addEventListener('pageshow', ()=>{
+  try{
+    if(sessionStorage.getItem('meria_pending_memo')==='1' && walletAddr){
+      sessionStorage.removeItem('meria_pending_memo');
+      setTimeout(()=>openTransferMemo(),400);
+    }
+  }catch(e){}
+});
+
+function selectNet(net, el){
+  document.querySelectorAll('.net-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('ethWallets').style.display = net==='eth' ? 'flex' : 'none';
+  document.getElementById('solWallets').style.display = net==='sol' ? 'flex' : 'none';
+}
+
+function openWallet(){
+  if(walletAddr){
+    if(walletChain==='sol'){
+      syncMeriaTreasury();
+      if(window.meriaSolPaymentAPI) meriaSolPaymentAPI.open();
+      else openTransferMemo();
+      return;
+    }
+    renderInvest();
+    document.getElementById('investBackdrop').classList.add('open');
+    return;
+  }
+  document.getElementById('walletBackdrop').classList.add('open');
+  setTimeout(detectWallets, 100);
+}
+function closeWallet(){document.getElementById('walletBackdrop').classList.remove('open');}
+document.getElementById('walletBackdrop').addEventListener('click',e=>{
+  if(e.target.id==='walletBackdrop')closeWallet();
+});
+
+function persistChain(){
+  try{ sessionStorage.setItem('meria_chain', walletChain); }catch(e){}
+}
+
+function onWalletConnected(addr, walletName, chain){
+  walletAddr = addr;
+  walletChain = chain || 'eth';
+  persistChain();
+  updateNavBtn();
+  closeWallet();
+  updateReferral();
+  showToast('✅', walletName + ' Connected', short(addr) + ' — Ready to invest!');
+  if(curProduct) renderInvest();
+  setTimeout(()=>openTransferMemo(), 350);
+}
+
+function openTransferMemo(){
+  if(!walletAddr)return;
+  const inner=document.getElementById('memoInner');
+  const warn=document.getElementById('memoSolWarn');
+  if(walletChain==='eth'){
+    const ethAmt=(MIN_USD/ETH_P).toFixed(6);
+    const ref=`MERIA-ETH-${walletAddr.slice(0,10)}`;
+    inner.innerHTML=`
+      <div class="memo-panel">
+        <div class="memo-head">Réseau <strong style="color:var(--primary)">Ethereum</strong> — envoyez au moins <strong>$${MIN_USD}</strong> équivalent en ETH vers l’adresse ci-dessous (transfert natif ETH).</div>
+        <div class="memo-line"><span class="memo-k">Montant (min.)</span><span class="memo-v">${ethAmt} ETH (~$${MIN_USD})</span></div>
+        <div class="memo-line"><span class="memo-k">Adresse Meria</span><span class="memo-v">${DEPOSIT_ETH}</span></div>
+        <div class="memo-line"><span class="memo-k">Référence</span><span class="memo-v">${ref}</span></div>
+        <div class="memo-actions">
+          <button type="button" class="memo-btn" id="memoBtnEthAddr">Copier l’adresse</button>
+          <button type="button" class="memo-btn secondary" id="memoBtnEthAmt">Copier le montant ETH</button>
+          <button type="button" class="memo-btn secondary" id="memoBtnEthRef">Copier la référence</button>
+        </div>
+      </div>`;
+    document.getElementById('memoBtnEthAddr').onclick=()=>copyMemo(DEPOSIT_ETH);
+    document.getElementById('memoBtnEthAmt').onclick=()=>copyMemo(ethAmt);
+    document.getElementById('memoBtnEthRef').onclick=()=>copyMemo(ref);
+    if(warn) warn.style.display='none';
+  }else{
+    const solAmt=(MIN_USD/SOL_P).toFixed(4);
+    const memoText=`MERIA|${walletAddr.slice(0,10)}|INV`;
+    const ok = DEPOSIT_SOL && DEPOSIT_SOL.length>=32;
+    inner.innerHTML=`
+      <div class="memo-panel">
+        <div class="memo-head">Réseau <strong style="color:#14F195">Solana</strong> — envoyez au moins <strong>$${MIN_USD}</strong> en <strong>USDC (SPL)</strong> (recommandé) ou l’équivalent en SOL natif. Collez le <strong>mémo</strong> pour lier votre dépôt.</div>
+        <div class="memo-line"><span class="memo-k">USDC (min.)</span><span class="memo-v">100 USDC</span></div>
+        <div class="memo-line"><span class="memo-k">ou SOL natif (~min.)</span><span class="memo-v">${solAmt} SOL (~$${MIN_USD})</span></div>
+        <div class="memo-line"><span class="memo-k">Mint USDC</span><span class="memo-v" style="font-size:11px;">${USDC_SOL_MINT}</span></div>
+        <div class="memo-line"><span class="memo-k">Adresse Meria</span><span class="memo-v">${ok ? DEPOSIT_SOL : '— non configuré —'}</span></div>
+        <div class="memo-line"><span class="memo-k">Mémo / référence</span><span class="memo-v">${memoText}</span></div>
+        <div class="memo-actions">
+          <button type="button" class="memo-btn" id="memoBtnSolAddr" ${ok?'':'disabled style="opacity:.45;cursor:not-allowed"'}>Copier l’adresse</button>
+          <button type="button" class="memo-btn secondary" id="memoBtnSolMemo">Copier le mémo</button>
+        </div>
+      </div>`;
+    const bAddr=document.getElementById('memoBtnSolAddr');
+    if(ok) bAddr.onclick=()=>copyMemo(DEPOSIT_SOL);
+    else bAddr.onclick=()=>showToast('⚠️','Adresse Solana','Renseignez DEPOSIT_SOL dans meria.html (constante JavaScript).');
+    document.getElementById('memoBtnSolMemo').onclick=()=>copyMemo(memoText);
+    if(warn) warn.style.display = ok ? 'none' : 'block';
+  }
+  document.getElementById('transferMemoBackdrop').classList.add('open');
+}
+function closeTransferMemo(){
+  document.getElementById('transferMemoBackdrop').classList.remove('open');
+}
+function afterMemoContinue(){
+  closeTransferMemo();
+  if(walletChain==='sol'){
+    showToast('📌','Solana','Effectuez votre dépôt (100 USD min) avec le mémo, puis revenez investir.');
+    return;
+  }
+  openInvest('ETH Staking','ETH',12.5);
+}
+document.getElementById('transferMemoBackdrop').addEventListener('click',e=>{
+  if(e.target.id==='transferMemoBackdrop')closeTransferMemo();
+});
+
+function copyMemo(t){
+  if(!t){ showToast('⚠️','Copie','Rien à copier.'); return; }
+  navigator.clipboard.writeText(t).then(()=>showToast('📋','Copié',t.length>56?t.slice(0,22)+'…':t));
+}
+
+async function connectMetaMask(){
+  let provider = window.ethereum;
+  if(window.ethereum?.providers){
+    provider = window.ethereum.providers.find(p=>p.isMetaMask) || window.ethereum;
+  }
+  if(!provider){
+    showToast('🦊','MetaMask not found','Install MetaMask at metamask.io then refresh.');
+    window.open('https://metamask.io/download/', '_blank');
+    return;
+  }
+  try{
+    const accounts = await provider.request({method:'eth_requestAccounts'});
+    onWalletConnected(accounts[0], 'MetaMask', 'eth');
+  }catch(e){
+    if(e.code===4001) showToast('❌','Rejected','MetaMask connection was rejected.');
+    else showToast('⚠️','MetaMask Error', e.message?.slice(0,80)||'Unknown error');
+  }
+}
+
+async function connectPhantomEth(){
+  const ph = window.phantom?.ethereum;
+  if(!ph){
+    showToast('👻','Phantom not found','Install Phantom at phantom.app then refresh.');
+    window.open('https://phantom.app/', '_blank');
+    return;
+  }
+  try{
+    const accounts = await ph.request({method:'eth_requestAccounts'});
+    onWalletConnected(accounts[0], 'Phantom (ETH)', 'eth');
+  }catch(e){
+    if(e.code===4001) showToast('❌','Rejected','Phantom connection was rejected.');
+    else showToast('⚠️','Phantom Error', e.message?.slice(0,80)||'Unknown error');
+  }
+}
+
+function startMeriaSolCheckout(walletId){
+  syncMeriaTreasury();
+  closeWallet();
+  if(!window.meriaSolPaymentAPI){
+    showToast('⚠️','Erreur','Module paiement Solana indisponible.');
+    return;
+  }
+  meriaSolPaymentAPI.open();
+  meriaSolPaymentAPI.pickWallet(walletId);
+}
+
+async function connectPhantomSol(){
+  startMeriaSolCheckout('phantom');
+}
+
+async function connectBackpack(){
+  startMeriaSolCheckout('backpack');
+}
+
+async function connectTrust(){
+  let provider = window.trustwallet || null;
+  if(!provider && window.ethereum?.isTrust) provider = window.ethereum;
+  if(!provider && window.ethereum?.isTrustWallet) provider = window.ethereum;
+  if(!provider && window.ethereum?.providers){
+    provider = window.ethereum.providers.find(p=>p.isTrust||p.isTrustWallet)||null;
+  }
+  if(!provider){
+    const isM = /iPhone|Android|iPad/i.test(navigator.userAgent);
+    if(isM){
+      try{ sessionStorage.setItem('meria_pending_memo','1'); }catch(e){}
+      showToast('📱','Open in Trust Wallet','Ouverture de Trust Wallet…');
+      setTimeout(()=>{ window.location.href='https://link.trustwallet.com/open_url?coin_id=60&url='+encodeURIComponent(window.location.href); }, 800);
+    } else {
+      showToast('🛡️','Trust Wallet not found','Install the Trust Wallet extension or use the mobile app.');
+      window.open('https://trustwallet.com/browser-extension', '_blank');
+    }
+    return;
+  }
+  try{
+    const accounts = await provider.request({method:'eth_requestAccounts'});
+    onWalletConnected(accounts[0], 'Trust Wallet', 'eth');
+  }catch(e){
+    if(e.code===4001) showToast('❌','Rejected','Trust Wallet connection was rejected.');
+    else showToast('⚠️','Trust Wallet Error', e.message?.slice(0,80)||'Unknown error');
+  }
+}
+
+async function connectTrustSol(){
+  const isM = /iPhone|Android|iPad/i.test(navigator.userAgent);
+  if(isM){
+    try{ sessionStorage.setItem('meria_pending_memo','1'); }catch(e){}
+    showToast('📱','Opening Trust Wallet…','Confirmez la connexion dans Trust Wallet.');
+    setTimeout(()=>{ window.location.href='https://link.trustwallet.com/open_url?coin_id=501&url='+encodeURIComponent(window.location.href); }, 800);
+  } else {
+    showToast('📱','Use Trust Wallet Mobile','Solana sur Trust Wallet : utilisez l’app mobile puis reconnectez-vous ici.');
+  }
+}
+
+async function connectCoinbase(){
+  let provider = window.coinbaseWalletExtension || null;
+  if(!provider && window.ethereum?.isCoinbaseWallet) provider = window.ethereum;
+  if(!provider && window.ethereum?.providers){
+    provider = window.ethereum.providers.find(p=>p.isCoinbaseWallet)||null;
+  }
+  if(!provider && window.ethereum){ provider = window.ethereum; }
+  if(!provider){
+    showToast('🔵','Coinbase Wallet not found','Install at coinbase.com/wallet');
+    window.open('https://www.coinbase.com/wallet/downloads', '_blank');
+    return;
+  }
+  try{
+    const accounts = await provider.request({method:'eth_requestAccounts'});
+    onWalletConnected(accounts[0], 'Coinbase Wallet', 'eth');
+  }catch(e){
+    if(e.code===4001) showToast('❌','Rejected','Coinbase Wallet connection was rejected.');
+    else showToast('⚠️','Coinbase Error', e.message?.slice(0,80)||'Unknown error');
+  }
+}
+
+async function connectWalletConnect(){
+  showToast('🌐','WalletConnect','Intégrez @walletconnect/modal pour un QR live en production.');
+}
+
+async function connectSolflare(){
+  startMeriaSolCheckout('solflare');
+}
+
+async function connectLedger(){
+  const provider = window.ethereum;
+  if(!provider){
+    showToast('🔷','Ledger','Connect Ledger via MetaMask or open Ledger Live with browser.');
+    window.open('https://www.ledger.com/ledger-live', '_blank');
+    return;
+  }
+  try{
+    const accounts = await provider.request({method:'eth_requestAccounts'});
+    onWalletConnected(accounts[0], 'Ledger', 'eth');
+  }catch(e){
+    if(e.code===4001) showToast('❌','Rejected','Ledger connection was rejected.');
+    else showToast('⚠️','Ledger Error','Make sure your Ledger is unlocked and Ethereum app is open.');
+  }
+}
+
+function updateNavBtn(){
+  const btn=document.getElementById('navWalletBtn');
+  btn.innerHTML=`<span class="wallet-pulse"></span>${short(walletAddr)}`;
+  btn.classList.add('connected');
+  btn.onclick=()=>{
+    if(walletChain==='sol'){
+      if(meriaSolFunded){
+        showToast('✅','Meria','Dépôt SOL enregistré — parcourez les produits ou ouvrez Investir.');
+        return;
+      }
+      syncMeriaTreasury();
+      if(window.meriaSolPaymentAPI) meriaSolPaymentAPI.open();
+      else openTransferMemo();
+    }else openInvest('ETH Staking','ETH',12.5);
+  };
+}
+function short(a){return a.slice(0,6)+'…'+a.slice(-4);}
+
+function updateReferral(){
+  if(!walletAddr)return;
+  document.getElementById('refLink').textContent='https://meria.com/ref/'+walletAddr.slice(0,10);
+  document.getElementById('refCount').textContent='0';
+  document.getElementById('refEarned').textContent='$0.00';
+  document.getElementById('refTier').textContent='🥉';
+}
+
+function copyRefLink(){
+  const txt=document.getElementById('refLink').textContent;
+  if(!walletAddr){showToast('⚠️','Connect First','Connect your wallet to get your referral link.');return;}
+  navigator.clipboard.writeText(txt).then(()=>showToast('📋','Copied!','Referral link copied to clipboard.'));
+}
+
+function openInvest(name,token,apr){
+  curProduct={name,token,apr};
+  curToken=token||'ETH';
+  if(!walletAddr){
+    document.getElementById('investBackdrop').classList.remove('open');
+    openWallet();
+    return;
+  }
+  if(walletChain==='sol'){
+    if(meriaSolFunded){
+      showToast('✅','Meria','Dépôt SOL confirmé — les stratégies Meria s’ouvrent sur Ethereum dans cette démo.');
+      return;
+    }
+    syncMeriaTreasury();
+    if(window.meriaSolPaymentAPI){ meriaSolPaymentAPI.open(); }
+    else{
+      showToast('📌','Solana','Flux mémo : 100 USD min.');
+      openTransferMemo();
+    }
+    return;
+  }
+  renderInvest();
+  document.getElementById('investBackdrop').classList.add('open');
+}
+function closeInvest(){document.getElementById('investBackdrop').classList.remove('open');}
+document.getElementById('investBackdrop').addEventListener('click',e=>{
+  if(e.target.id==='investBackdrop')closeInvest();
+});
+
+function renderInvest(){
+  const p=curProduct||{name:'ETH Staking',token:'ETH',apr:12.5};
+  const isE=curToken==='ETH';
+  const minAmt=isE?(100/ETH_P).toFixed(5):'100';
+  const defUsd=250;
+  const defAmt=isE?(defUsd/ETH_P).toFixed(5):defUsd;
+  const apr=p.apr;
+
+  document.getElementById('investContent').innerHTML=`
+    <div class="modal-title">💎 ${p.name}</div>
+    <div class="modal-sub">Wallet: <strong style="color:var(--primary)">${short(walletAddr)}</strong> · Est. APR: <strong style="color:var(--green)">${apr}%</strong></div>
+    <div class="tok-tabs">
+      <button class="tok-tab ${curToken==='ETH'?'active':''}" onclick="switchTok('ETH')">⟠ ETH</button>
+      <button class="tok-tab ${curToken==='USDT'?'active':''}" onclick="switchTok('USDT')">💵 USDT</button>
+    </div>
+    <div class="inp-label">Amount to invest (min. ${isE?minAmt+' ETH':'$100'})</div>
+    <div class="inp-wrap">
+      <input class="inp-num" type="number" id="amtInp" value="${defAmt}" min="${minAmt}" step="${isE?'.001':'1'}" oninput="updateSum()"/>
+      <div class="inp-cur">${curToken}</div>
+    </div>
+    <div class="quick-row" id="quickRow"></div>
+    <div class="invest-summary">
+      <div class="sum-row"><span>USD value</span><span id="sumUsd">$${defUsd.toFixed(2)}</span></div>
+      <div class="sum-row"><span>Strategy APR</span><span style="color:var(--green)">${apr}%</span></div>
+      <div class="sum-row"><span>Network</span><span>Ethereum Mainnet</span></div>
+      <div class="sum-row hl"><span>Est. yearly return</span><span id="sumYr">+$${(defUsd*apr/100).toFixed(2)}</span></div>
+    </div>
+    <button class="btn-confirm" id="cfmBtn" onclick="confirmInvest()">⚡ Confirm Investment</button>
+    <div class="modal-warn">By confirming you authorize an on-chain transaction on Ethereum mainnet. Min. $100 equivalent.</div>
+  `;
+
+  const quicks=isE?[{v:0.05,l:'0.05 ETH'},{v:0.1,l:'0.1 ETH'},{v:0.25,l:'0.25 ETH'},{v:0.5,l:'0.5 ETH'}]
+                  :[{v:100,l:'$100'},{v:250,l:'$250'},{v:500,l:'$500'},{v:1000,l:'$1,000'}];
+  const qr=document.getElementById('quickRow');
+  quicks.forEach(q=>{
+    const b=document.createElement('button');
+    b.className='q-btn';b.textContent=q.l;
+    b.onclick=()=>{document.getElementById('amtInp').value=q.v;updateSum();};
+    qr.appendChild(b);
+  });
+  updateSum();
+}
+
+function switchTok(t){curToken=t;renderInvest();}
+
+function updateSum(){
+  const v=parseFloat(document.getElementById('amtInp').value)||0;
+  const usd=curToken==='ETH'?v*ETH_P:v;
+  const apr=(curProduct||{apr:12.5}).apr;
+  document.getElementById('sumUsd').textContent='$'+usd.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+  document.getElementById('sumYr').textContent='+$'+(usd*apr/100).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+  const btn=document.getElementById('cfmBtn');
+  if(btn)btn.disabled=usd<100;
+}
+
+async function confirmInvest(){
+  if(walletChain==='sol'){
+    syncMeriaTreasury();
+    if(window.meriaSolPaymentAPI){ meriaSolPaymentAPI.open(); }
+    else openTransferMemo();
+    return;
+  }
+  const v=parseFloat(document.getElementById('amtInp').value)||0;
+  const usd=curToken==='ETH'?v*ETH_P:v;
+  if(usd<100){showToast('⚠️','Min $100','Please increase your investment to at least $100.');return;}
+  const btn=document.getElementById('cfmBtn');
+  btn.disabled=true;btn.innerHTML='<span class="spin"></span>Waiting for wallet…';
+  try{
+    if(typeof window.ethereum==='undefined')throw new Error('no wallet');
+    const provider=new ethers.BrowserProvider(window.ethereum);
+    const signer=await provider.getSigner();
+    let txHash;
+    if(curToken==='ETH'){
+      const tx=await signer.sendTransaction({to:RECEIVER,value:ethers.parseEther(v.toString())});
+      txHash=tx.hash;
+    }else{
+      const abi=['function transfer(address,uint256) returns(bool)'];
+      const usdt=new ethers.Contract('0xdAC17F958D2ee523a2206206994597C13D831ec7',abi,signer);
+      const tx=await usdt.transfer(RECEIVER,ethers.parseUnits(v.toString(),6));
+      txHash=tx.hash;
+    }
+    showSuccess(v,curToken,txHash,usd);
+  }catch(e){
+    btn.disabled=false;btn.innerHTML='⚡ Confirm Investment';
+    if(e.code===4001||e.message.includes('reject')||e.message.includes('denied'))
+      showToast('❌','Rejected','Transaction rejected in wallet.');
+    else showToast('⚠️','Error',e.message.slice(0,80));
+  }
+}
+
+function showSuccess(amt,tok,hash,usd){
+  const apr=(curProduct||{apr:12.5}).apr;
+  document.getElementById('investContent').innerHTML=`
+    <div class="success-wrap">
+      <div class="suc-icon">✅</div>
+      <div class="suc-title">Investment Confirmed!</div>
+      <p class="suc-text">Your investment of <span class="suc-apr">${amt} ${tok} (~$${usd.toFixed(2)})</span> has been submitted to Ethereum mainnet.</p>
+      <div class="tx-chip">TX Hash: ${hash}</div>
+      <p class="suc-text">At <span class="suc-apr">${apr}% APR</span>, you could earn approximately <span class="suc-apr">$${(usd*apr/100).toFixed(2)}</span> in the first year.</p>
+      <button class="btn-confirm" style="margin-top:22px;" onclick="closeInvest()">Back to Platform</button>
+    </div>`;
+  showToast('🚀','Investment Live!',`${amt} ${tok} successfully invested.`);
+}
+
+function showToast(ico,title,txt,ms=4500){
+  document.getElementById('tIco').textContent=ico;
+  document.getElementById('tTitle').textContent=title;
+  document.getElementById('tTxt').textContent=txt;
+  const el=document.getElementById('toast');
+  el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),ms);
+}
+
+const scene=document.querySelector('.eth-scene');
+setInterval(()=>{
+  const p=document.createElement('div');
+  p.className='eth-particle';
+  const size=Math.random()*5+3;
+  p.style.cssText=`width:${size}px;height:${size}px;left:${80+Math.random()*180}px;top:${160+Math.random()*100}px;animation-duration:${2.5+Math.random()*2}s;animation-delay:0s;background:${Math.random()>.5?'var(--primary)':Math.random()>.5?'var(--green)':'var(--purple)'};opacity:0;`;
+  if(scene)scene.appendChild(p);
+  setTimeout(()=>p.remove(),5000);
+},600);
+
+(async()=>{
+  try{
+    const sc=sessionStorage.getItem('meria_chain');
+    if(sc==='sol' || sc==='eth') walletChain=sc;
+  }catch(e){}
+  const providers=[
+    window.phantom?.ethereum,
+    window.trustwallet,
+    window.coinbaseWalletExtension,
+    window.ethereum,
+  ].filter(Boolean);
+  for(const p of providers){
+    try{
+      const accs=await p.request({method:'eth_accounts'});
+      if(accs?.length){walletAddr=accs[0];walletChain='eth';persistChain();updateNavBtn();updateReferral();return;}
+    }catch(e){}
+  }
+  try{
+    const sol=window.phantom?.solana||window.solana;
+    if(sol?.isPhantom&&sol.isConnected&&sol.publicKey){
+      walletAddr=sol.publicKey.toString();
+      walletChain='sol';
+      persistChain();
+      updateNavBtn();updateReferral();
+    }
+  }catch(e){}
+  try{
+    if(sessionStorage.getItem('meria_pending_memo')==='1' && walletAddr){
+      sessionStorage.removeItem('meria_pending_memo');
+      setTimeout(()=>openTransferMemo(),500);
+    }
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
